@@ -822,9 +822,9 @@ html:has(.wip-bar) { scroll-padding-top: calc(var(--header-h) + 30px + 1rem); }
   :is(p, li, dd, blockquote, figcaption, h1, h2, h3, h4) { text-wrap: pretty; }
 }
 
-/* ---------- Celular: burbuja de 58 px y enlaces con 44 px de alto para el dedo ---------- */
+/* ---------- Celular: burbuja de 62 px y enlaces con 44 px de alto para el dedo ---------- */
 @media (max-width: 767.98px) {
-  .wa-chat__toggle { width: 3.625rem; height: 3.625rem; }
+  .wa-chat__toggle { width: 3.875rem; height: 3.875rem; }
   a.link-arrow { min-height: 44px; }
   .crumbs a { position: relative; }
   .crumbs a::after { content: ''; position: absolute; inset: -13px 0; }
@@ -869,7 +869,7 @@ html:has(.wip-bar) { scroll-padding-top: calc(var(--header-h) + 30px + 1rem); }
 /* Celular: menos aire entre secciones */
 @media (max-width: 767.98px) { :root { --section: 4.25rem; } }
 /* Celular y tablet: ícono de WhatsApp más grande dentro del botón (el dibujo mide unos 24 px) */
-@media (max-width: 1199.98px) { .wa-chat__icon { width: 1.95rem; height: 1.95rem; } }
+@media (max-width: 1199.98px) { .wa-chat__icon { width: 2.1rem; height: 2.1rem; } }
 /* Tablet (también horizontal grande, táctil): botón de WhatsApp de 76 px; junto al formulario ya no se encoge */
 @media (min-width: 768px) and (max-width: 1199.98px), (min-width: 1200px) and (max-width: 1400px) and (pointer: coarse) {
   .wa-chat__toggle { width: 4.75rem; height: 4.75rem; }

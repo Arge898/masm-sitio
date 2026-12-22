@@ -650,3 +650,6 @@
   .dimmer::before { inset: 0; }
   .hero__inner { padding-top: calc(var(--header-h) + 1.1rem + 44px + 1rem); }
 }
+/* Tablet horizontal: el texto de la portada se recorre a la izquierda para que no lo tape el botón de WhatsApp; hasta 1023 px gana 10 px y «audio, redes» ya no queda solo */
+@media (min-width: 900px) and (max-width: 1199.98px) and (min-height: 480.02px), (min-width: 1200px) and (max-width: 1400px) and (pointer: coarse) { .hero__aside { margin-left: -30px; margin-right: 30px; } }
+@media (min-width: 900px) and (max-width: 1023.98px) and (min-height: 480.02px) { .hero__aside { margin-left: -40px; } }
