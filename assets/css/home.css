@@ -357,6 +357,7 @@
 .record__stats p { order: 3; color: var(--ink-soft); font-size: var(--fs-small); max-width: 18rem; }
 .record__states { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); align-self: end; counter-reset: st; font-size: clamp(1rem, 1.35vw, 1.2rem); font-weight: var(--w-light); }
 .record__states li { counter-increment: st; display: flex; gap: 0.9rem; align-items: baseline; padding-block: 0.8rem; border-top: 1px solid var(--line); }
+.record__states li:nth-child(-n+2) { border-top-color: transparent; } /* sin línea arriba del primer renglón (PSD de PC, 2026-12-22) */
 .record__states li::before { content: counter(st, decimal-leading-zero); font-size: var(--fs-micro); letter-spacing: 0.16em; color: var(--stone); }
 @media (max-width: 359.98px) { .record__states li { gap: 0.5rem; } } /* «Baja California» cabe en su columna */
 @media (min-width: 900px) {
