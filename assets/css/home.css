@@ -641,3 +641,12 @@
   .hero__kicker { margin-bottom: 1rem; }
   .hero__aside { margin-top: 1.75rem; gap: 1.25rem; }
 }
+/* Tablet chica en horizontal: el texto no sube hasta el regulador. En pantallas bajas se quita su enlace (Automatización sigue en la lista de la portada) para no bajar los botones */
+@media (min-width: 900px) and (max-width: 1011.98px) and (min-height: 480.02px) {
+  .hero__inner { padding-top: calc(var(--header-h) + 1.1rem + 88px + 1rem); }
+}
+@media (min-width: 900px) and (max-width: 1011.98px) and (min-height: 480.02px) and (max-height: 859.98px) {
+  .dimmer .link-arrow { display: none; }
+  .dimmer::before { inset: 0; }
+  .hero__inner { padding-top: calc(var(--header-h) + 1.1rem + 44px + 1rem); }
+}
