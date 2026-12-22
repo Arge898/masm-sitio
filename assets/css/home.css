@@ -633,3 +633,4 @@
 @media (min-width: 768px) and (max-width: 899.98px) {
   .page-home .cta-band__media img { margin-top: -170.5px; } /* se recorta arriba y un poco abajo, para que se vea la lámpara */
 }
+@media (min-width: 768px) and (max-width: 899.98px) and (min-height: 700px) { .dimmer { top: calc(var(--header-h) + 2.7rem); } } /* regulador de la portada, más separado del encabezado */
