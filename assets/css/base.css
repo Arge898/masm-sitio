@@ -558,6 +558,12 @@ br.lb { display: none; }
   .cta-band__title { grid-column: 1 / span 8; }
   .cta-band__aside { grid-column: 9 / -1; align-self: end; margin-top: 0; }
 }
+/* Ajustes tomados del PSD de tablet (2026-12-22): cierre más bajo, con alto fijo. Medidas del PSD ÷ 1.875. */
+@media (min-width: 768px) and (max-width: 899.98px) {
+  .cta-band__inner { min-height: 641.5px; }
+  .cta-light { top: 96px; }
+  .cta-band__media img { height: calc(100% + 218.5px); margin-top: -218.5px; } /* la foto conserva su tamaño y se recorta arriba */
+}
 
 /* 10. Pie de página ------------------------------------------------------- */
 .site-footer { background: var(--charcoal); color: var(--ivory); padding-top: clamp(5rem, 9vw, 8rem); font-size: var(--fs-small); }
