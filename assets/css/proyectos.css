@@ -1,0 +1,127 @@
+/* ==========================================================================
+   Proyectos · portafolio con filtros
+   ========================================================================== */
+
+.page-hero--projects .page-hero__title { max-width: 12ch; }
+/* En tablet y PC el título va en dos renglones: «Proyectos que / transforman espacios.»; en celular, tres */
+@media (min-width: 768px) {
+  .page-hero--projects .page-hero__title { max-width: none; }
+  .page-hero--projects .page-hero__title .hl { white-space: nowrap; }
+}
+.page-hero--projects .notice { padding-top: 1.25rem; border-top: 1px solid var(--line); }
+
+/* Filtros ----------------------------------------------------------------- */
+.portfolio { padding-bottom: var(--section); }
+.filters {
+  display: flex; gap: 0.25rem 2.25rem; overflow-x: auto; scrollbar-width: none;
+  border-bottom: 1px solid var(--line); margin-inline: calc(-1 * var(--pad)); padding-inline: var(--pad);
+}
+.filters::-webkit-scrollbar { display: none; }
+.filters__btn {
+  position: relative; flex: none; min-height: 48px; padding-block: 0.9rem;
+  font-size: 0.78rem; font-weight: var(--w-medium); letter-spacing: 0.16em; text-transform: uppercase; white-space: nowrap;
+  color: var(--ink-soft); transition: color 0.3s ease;
+}
+.filters__btn sup { font-size: 0.75rem; letter-spacing: 0.05em; margin-left: 0.2rem; color: var(--stone); }
+.filters__btn::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--charcoal); transform: scaleX(0); transform-origin: left; transition: transform 0.6s var(--ease); }
+.filters__btn:hover { color: var(--ink); }
+.filters__btn[aria-pressed='true'] { color: var(--ink); }
+.filters__btn[aria-pressed='true']::after { transform: scaleX(1); }
+.filters__status { font-size: 0.8rem; color: var(--ink-soft); margin: 1.25rem 0 clamp(3rem, 6vw, 5rem); }
+@media (min-width: 900px) { .filters { margin-inline: 0; padding-inline: 0; flex-wrap: wrap; } }
+/* La barra recorta lo que sobresale: este píxel deja ver la línea del filtro activo */
+.filters { padding-bottom: 1px; margin-bottom: -1px; }
+
+/* Galería ----------------------------------------------------------------- */
+.works { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: clamp(3.5rem, 7vw, 6rem); }
+.work { grid-column: 1 / -1; transition: opacity 0.5s ease, transform 0.7s var(--ease); }
+.work.is-hidden { display: none; }
+.work.is-out { opacity: 0; transform: translateY(24px); }
+.work__link { display: block; }
+.work__media { position: relative; overflow: hidden; aspect-ratio: 4 / 3; background: var(--warm); }
+.work__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.6s var(--ease), filter 1s ease; }
+.work__link:hover .work__media img { transform: scale(1.045); }
+.work__caption { display: grid; grid-template-columns: 2.75rem 1fr; column-gap: 0.5rem; padding-top: 1.25rem; }
+.work__index { font-size: var(--fs-micro); letter-spacing: 0.18em; color: var(--stone); padding-top: 0.5rem; }
+.work__name { font-size: clamp(1.3rem, 2vw, 1.85rem); font-weight: var(--w-light); letter-spacing: -0.015em; line-height: 1.2; }
+.work__meta { grid-column: 2; font-size: var(--fs-micro); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); margin-top: 0.45rem; line-height: 1.6; }
+.work__summary { grid-column: 2; font-size: var(--fs-small); color: var(--ink-soft); margin-top: 0.6rem; max-width: 30rem; }
+
+/* Formas: se asignan por orden de los proyectos visibles (ver proyectos.js) */
+.work[data-shape='b'] { grid-column: 3 / -1; }
+.work[data-shape='c'] { grid-column: 1 / span 10; }
+.work[data-shape='b'] .work__media, .work[data-shape='e'] .work__media { aspect-ratio: 3 / 4; }
+.work[data-shape='c'] .work__media { aspect-ratio: 4 / 5; }
+.work[data-shape='d'] .work__media { aspect-ratio: 3 / 2; }
+.work[data-shape='g'] .work__media { aspect-ratio: 16 / 10; }
+@media (min-width: 900px) {
+  .work[data-shape='a'] { grid-column: 1 / span 7; }
+  .work[data-shape='b'] { grid-column: 9 / span 4; margin-top: clamp(5rem, 10vw, 10rem); }
+  .work[data-shape='c'] { grid-column: 2 / span 4; }
+  .work[data-shape='d'] { grid-column: 7 / span 6; margin-top: clamp(4rem, 9vw, 9rem); }
+  .work[data-shape='e'] { grid-column: 1 / span 5; }
+  .work[data-shape='f'] { grid-column: 7 / span 6; margin-top: clamp(3rem, 6vw, 6rem); }
+  .work[data-shape='g'] { grid-column: 1 / -1; }
+  .work[data-shape='g'] .work__media { aspect-ratio: 21 / 9; }
+  .work[data-shape='g'] .work__caption { max-width: 50%; }
+}
+/* Tablet vertical: dos columnas parejas */
+@media (min-width: 768px) and (max-width: 899.98px) {
+  .works { row-gap: 3rem; }
+  .works .work[data-shape] { grid-column: span 6; }
+  .works .work[data-shape] .work__media { aspect-ratio: 4 / 5; }
+  .work__caption { grid-template-columns: 2.25rem minmax(0, 1fr); }
+}
+.works__empty { padding-block: 4rem; color: var(--ink-soft); }
+
+/* Etiqueta que sigue al cursor (solo con ratón) */
+.cursor-label { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .cursor-label {
+    display: grid; place-items: center; position: fixed; left: 0; top: 0; z-index: 50;
+    width: 6.5rem; height: 6.5rem; border-radius: 50%;
+    background: var(--charcoal); color: var(--ivory); pointer-events: none;
+    font-size: 0.75rem; font-weight: var(--w-medium); letter-spacing: 0.1em; text-transform: uppercase; text-align: center;
+    transform: translate3d(var(--cx, -200px), var(--cy, -200px), 0) translate(-50%, -50%) scale(0.4);
+    opacity: 0; transition: opacity 0.35s ease, transform 0.45s var(--ease);
+  }
+  .cursor-label.is-visible { opacity: 1; transform: translate3d(var(--cx), var(--cy), 0) translate(-50%, -50%) scale(1); }
+  .works.has-cursor .work__media { cursor: none; }
+}
+@media (prefers-reduced-motion: reduce) { .cursor-label { display: none !important; } }
+/* iPad Pro 13 vertical: «iluminación, arquitectura y tecnología» necesita unos px más para caber en un renglón */
+@media (min-width: 1024px) and (max-width: 1049.98px) { .page-hero__aside .lead { margin-right: -6px; } }
+
+/* Cierre «Tu proyecto puede ser el siguiente.», desde 900 px: alto fijo de 600 px, contenido centrado de arriba abajo
+   y foto encuadrada más abajo, como en el PSD (2026-12-14) */
+@media (min-width: 900px) {
+  .page-projects .cta-band__inner { min-height: 600px; align-content: center; }
+  .page-projects .cta-band__media img { object-position: 50% 76.7%; }
+}
+
+/* Ajustes tomados del PSB de celular (2026-12-15) ----------------------------
+   Cierre «Tu proyecto puede ser el siguiente.», menos de 768 px: más compacto, igual que el de Inicio (631 px a 390 px de ancho). Medidas del PSB ÷ 3.6923. */
+@media (max-width: 767.98px) {
+  /* 94 px arriba de «Regula la luz» = 94 px debajo del teléfono */
+  .page-projects .cta-band__inner { min-height: 0; padding-top: 202.5px; padding-bottom: 83.5px; }
+  .page-projects .cta-light { top: 94px; }
+  .page-projects .cta-light__panel { position: absolute; right: 0; bottom: calc(100% + 0.5rem); } /* la barra se abre hacia arriba: no tapa el título */
+  .page-projects .cta-band__media img { height: calc(100% + 111.5px); margin-top: -98.5px; } /* la foto conserva su tamaño y se recorta sobre todo arriba */
+}
+
+/* Celular: todas las fotos a todo el ancho, sin recorrerse a un lado */
+@media (max-width: 767.98px) {
+  .works .work[data-shape] { grid-column: 1 / -1; }
+  .work[data-shape='b'] .work__media, .work[data-shape='c'] .work__media, .work[data-shape='e'] .work__media { aspect-ratio: 1; }
+}
+
+/* Correcciones PC, tablet y celular (2026-12-21) */
+/* Tablet: los filtros se acomodan en renglones y se ven todos */
+@media (min-width: 768px) and (max-width: 899.98px) { .filters { margin-inline: 0; padding-inline: 0; flex-wrap: wrap; } }
+/* Celular: la orilla se desvanece mientras haya más filtros hacia ese lado (proyectos.js) */
+@media (max-width: 767.98px) {
+  .filters { --fi: 0px; --fd: 0px; -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fi), #000 calc(100% - var(--fd)), transparent); mask-image: linear-gradient(to right, transparent, #000 var(--fi), #000 calc(100% - var(--fd)), transparent); }
+  .filters.hay-antes { --fi: 3.5rem; }
+  .filters.hay-despues { --fd: 3.5rem; }
+  .filters__btn sup { font-size: 0.75rem; }
+}

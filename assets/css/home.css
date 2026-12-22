@@ -1,0 +1,630 @@
+/* ==========================================================================
+   Home
+   ========================================================================== */
+
+/* Hero -------------------------------------------------------------------- */
+.hero { position: relative; min-height: 100vh; min-height: 100svh; color: var(--ivory); background: var(--charcoal); overflow: hidden; isolation: isolate; }
+.hero__media { position: absolute; inset: 0; z-index: -2; }
+.hero__img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+.hero__shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(22, 21, 20, 0.85) 0%, rgba(22, 21, 20, 0.35) 50%, rgba(22, 21, 20, 0.55) 100%); }
+
+.js .hero__media { clip-path: inset(9% 7% 9% 7%); transform: scale(1.14); transition: clip-path 1.8s var(--ease-in-out), transform 3.2s var(--ease); }
+.hero-ready .hero__media { clip-path: inset(0 0 0 0); transform: scale(1); }
+
+.hero__inner {
+  position: relative; min-height: 100vh; min-height: 100svh;
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap);
+  align-content: end; padding-top: calc(var(--header-h) + 3rem); padding-bottom: clamp(2rem, 4.5vw, 3.5rem);
+}
+.hero__inner > * { grid-column: 1 / -1; }
+.hero__kicker { font-size: var(--fs-micro); font-weight: var(--w-medium); letter-spacing: 0.24em; text-transform: uppercase; color: var(--stone); margin-bottom: clamp(1.25rem, 2.5vw, 2rem); }
+.hero__title { font-size: var(--fs-display); font-weight: var(--w-light); line-height: 1.08; letter-spacing: -0.045em; }
+.hero__title .line { display: block; overflow: hidden;  padding-top: 0.02em; padding-bottom: 0.02em; margin-bottom: -0.10em; }
+.hero__title .line > span { display: inline-block; }
+.hero__title .line--soft { color: var(--stone); }
+.js .hero__title .line > span { transform: translate3d(0, 110%, 0); transition: transform 0.8s var(--ease); } /* toda la entrada termina en cerca de 1 s */
+.js .hero__title .line:nth-child(1) > span { transition-delay: 0.05s; }
+.js .hero__title .line:nth-child(2) > span { transition-delay: 0.12s; }
+.js .hero__title .line:nth-child(3) > span { transition-delay: 0.19s; }
+.hero-ready .hero__title .line > span { transform: none; }
+
+.hero__aside { display: grid; gap: 2rem; margin-top: 2.5rem; color: #dedad6; max-width: 32rem; }
+.hero__index { display: none; }
+.js [data-hero-item] { opacity: 0; transform: translateY(16px); transition: opacity 0.7s ease 0.3s, transform 0.7s var(--ease) 0.3s; }
+.hero-ready [data-hero-item] { opacity: 1; transform: none; }
+
+.hero__scroll { position: absolute; right: var(--pad); bottom: clamp(2rem, 4.5vw, 3.5rem); width: 1px; height: 4.5rem; background: rgba(247, 245, 242, 0.25); overflow: hidden; display: none; }
+.hero__scroll span { position: absolute; inset: 0; background: var(--ivory); transform: translateY(-100%); animation: scroll-cue 2.6s var(--ease-in-out) infinite 2s; }
+@keyframes scroll-cue { 0% { transform: translateY(-100%); } 55% { transform: translateY(0); } 100% { transform: translateY(100%); } }
+
+@media (min-width: 900px) {
+  .hero__title { grid-column: 1 / span 11; }
+  .hero__aside { grid-column: 8 / span 5; grid-row: 3; margin-top: clamp(2.5rem, 5vw, 4.5rem); }
+  .hero__index {
+    /* Rejilla de columnas iguales: los números quedan alineados aunque la lista ocupe dos renglones */
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(11.25rem, 1fr)); gap: 0.75rem 1.5rem; grid-column: 1 / span 6; grid-row: 3; align-self: end;
+    font-size: var(--fs-micro); font-weight: var(--w-medium); letter-spacing: 0.18em; text-transform: uppercase; color: var(--stone);
+  }
+  .hero__index a { display: inline-flex; gap: 0.6rem; white-space: nowrap; transition: color 0.3s ease; }
+  .hero__index a span { min-width: 1.6rem; } /* ancho fijo del número: los nombres también se alinean */
+  .hero__index a span { color: rgba(247, 245, 242, 0.45); }
+  .hero__index a:hover { color: var(--ivory); }
+  .hero__scroll { display: block; }
+  .hero__inner { padding-right: calc(var(--pad) + 2.5rem); }
+}
+/* Párrafo del hero: cortes de renglón fijos donde cabe el texto completo */
+@media (min-width: 1440px) {
+  .hero__aside { max-width: none; }
+  .hero__lead { font-size: 16px; }
+  .hero__lead > span { display: block; white-space: nowrap; }
+}
+@media (min-width: 1540px) {
+  .hero__lead { font-size: inherit; }
+}
+@media (max-width: 599px) {
+  .hero__aside .btn-row { flex-direction: column; align-items: flex-start; }
+}
+
+/* Regulador de luz de la portada -------------------------------------------
+   --luz-nivel: 0 = cálida y tenue · 1 = blanca e intensa (la mueve main.js; barra y botón: base.css) */
+.hero { background: #0b0b0b; }
+.hero__media .hero__img { position: absolute; inset: 0; }
+.hero__img--blanca { opacity: calc(0.06 + var(--luz-nivel) * 0.94); will-change: opacity; }
+/* El velo se aclara en el centro y se refuerza tras el texto conforme sube la luz */
+.hero__shade { background: linear-gradient(to top, rgba(22, 21, 20, 0.8) 0%, rgba(22, 21, 20, 0.04) 58%, rgba(22, 21, 20, 0.32) 100%); }
+.hero__shade::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 66% 60% at 24% 54%, rgba(22, 21, 20, 0.5) 0%, rgba(22, 21, 20, 0.42) 50%, rgba(22, 21, 20, 0) 100%); opacity: var(--luz-nivel); }
+
+.dimmer {
+  position: absolute; z-index: 2; top: calc(var(--header-h) + 1.1rem); right: var(--pad); display: none; align-items: center; gap: 0.75rem; min-height: 44px; color: var(--ivory);
+  font-size: var(--fs-micro); font-weight: var(--w-medium); letter-spacing: 0.16em; text-transform: uppercase;
+}
+.js .dimmer { display: flex; opacity: 0; transition: opacity 0.6s ease 0.4s; }
+.hero-ready .dimmer { opacity: 1; }
+.dimmer__label { margin-right: 0.4rem; }
+.dimmer__icon { flex: none; width: 1.2rem; height: 1.2rem; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; }
+.dimmer__value { min-width: 18em; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; letter-spacing: 0.08em; }
+.dimmer__name { margin-right: 0.9em; letter-spacing: 0.16em; }
+/* Enlace al servicio de Automatización, debajo de la barra */
+.dimmer .link-arrow { position: absolute; top: 100%; right: 0; min-height: 44px; white-space: nowrap; }
+/* Recuadro discreto, igual que el del cierre: los valores se leen sobre el muro claro sin apagar la foto */
+@media (min-width: 768px) {
+  .dimmer { padding: 0 1.1rem; right: max(var(--pad), calc((100% - 1560px) / 2 + var(--pad))); } /* alineada con el menú en monitores grandes */
+  .dimmer::before { content: ''; position: absolute; z-index: -1; inset: 0 0 -44px; background: rgba(22, 21, 20, 0.62); opacity: calc(0.35 + var(--luz-nivel) * 0.65); }
+  .dimmer .link-arrow { right: 1.1rem; }
+}
+/* Celular: barra a todo el ancho, pegada al encabezado y encima de «MASM — Ciudad de México» */
+@media (max-width: 767.98px) {
+  .dimmer { top: calc(var(--header-h) + 0.785rem); left: var(--pad); gap: 0.6rem; } /* altura tomada del PSB de celular (2026-12-15) */
+  .dimmer .link-arrow { top: calc(100% - 0.35rem); right: auto; left: 0; }
+  .hero__inner { padding-top: calc(var(--header-h) + 7.135rem); } /* en pantallas bajas el texto no sube hasta el enlace */
+  .dimmer__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .dimmer__value { min-width: 8.6em; }
+  .dimmer__name { position: absolute; top: calc(100% - 0.35rem); right: 0; margin: 0; line-height: 44px; } /* a la derecha del enlace */
+  .dimmer .dimmer__range { flex: 1; width: auto; min-width: 0; }
+  .hero__shade { background: linear-gradient(to top, rgba(22, 21, 20, 0.85) 0%, rgba(22, 21, 20, 0.46) 50%, rgba(22, 21, 20, 0.3) 78%, rgba(22, 21, 20, 0.55) 100%); }
+  .hero__shade::after { background: linear-gradient(90deg, rgba(22, 21, 20, 0.58) 0%, rgba(22, 21, 20, 0.5) 34%, rgba(22, 21, 20, 0.36) 66%, rgba(22, 21, 20, 0.2) 100%); }
+  .hero__img { object-position: 20% 60%; } /* encuadre con el tragaluz y las tiras: ahí se nota el cambio de luz */
+}
+
+@media (max-width: 349.98px) { .dimmer__name { display: none; } } /* no cabe junto al enlace */
+
+/* Luz del cierre («Cada gran espacio…»): sigue el mismo --luz-nivel de la portada */
+.page-home .cta-band__media img { opacity: 1; filter: saturate(calc(0.75 - var(--luz-nivel) * 0.35)) contrast(calc(1.3 - var(--luz-nivel) * 0.3)) brightness(calc(0.85 + var(--luz-nivel) * 0.4)); }
+/* Color de la luz multiplicado sobre la foto: ámbar (2700 K) → blanco (5000 K) */
+.page-home .cta-band__media::before { background: color-mix(in srgb, #fff calc(var(--luz-nivel) * 100%), #ffb26b); mix-blend-mode: multiply; }
+/* Velo: oscuro detrás del texto, libre arriba a la derecha, donde está la lámpara */
+.page-home .cta-band__media::after { background: linear-gradient(to top, rgba(31, 31, 30, 0.75) 0%, rgba(31, 31, 30, 0.6) 45%, rgba(31, 31, 30, 0) 85%), linear-gradient(100deg, rgba(31, 31, 30, 0.8) 25%, rgba(31, 31, 30, 0.2)); }
+@media (max-width: 767.98px) {
+  .page-home .cta-band__inner { padding-top: 12rem; } /* la barra abierta no tapa el título */
+}
+
+/* Al abrir o recargar el inicio, la foto aparece completa desde el principio */
+.primera-carga .hero__media { clip-path: none; }
+
+/* Presentación ------------------------------------------------------------ */
+/* Centrado vertical: el espacio visible arriba (hasta las letras) mide lo mismo que el de abajo (hasta la foto o el enlace).
+   Se resta del relleno superior lo que ocupa el aire de la línea. */
+.intro { padding-top: calc(var(--section) - 3px); }
+@media (min-width: 900px) { .intro { padding-top: calc(var(--section) - 0.6vw); } }
+@media (min-width: 1200px) { .page-home .intro__body { margin-top: clamp(4rem, 8.6vw, 8.6rem); } }
+.intro__statement { font-size: clamp(1.7rem, 3.35vw, 3.35rem); font-weight: var(--w-light); line-height: 1.2; letter-spacing: -0.022em; margin-top: 1.75rem; }
+.intro__body { margin-top: clamp(4rem, 11vw, 10rem); row-gap: 3rem; }
+.intro__fig .media { aspect-ratio: 4 / 5; }
+.intro__fig--small .media { aspect-ratio: 4 / 3; }
+.intro__fig--small { width: 78%; justify-self: end; }
+.intro__text { display: grid; gap: 1.6rem; align-content: start; justify-items: start; }
+.intro__text p:not(.lead):not(.script-accent) { color: var(--ink-soft); }
+/* Etiqueta apilada («01 ——» arriba, «El estudio» abajo) */
+.intro__label .eyebrow { flex-direction: column; align-items: flex-start; gap: 0.35rem; }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 1rem; width: 100%; padding-block: 1.75rem; border-block: 1px solid var(--line); margin-block: 0.5rem; }
+.facts dt { font-size: var(--fs-micro); font-weight: var(--w-medium); letter-spacing: 0.18em; text-transform: uppercase; color: var(--stone); }
+/* Celulares angostos: «EXPERIENCIA» no cabía en su tercio; se cierra un poco el espaciado entre letras (mismo tamaño) */
+@media (max-width: 389.98px) { .facts dt { letter-spacing: 0.08em; } }
+@media (max-width: 339.98px) { .facts dt { letter-spacing: 0.02em; } }
+.facts dd { font-size: clamp(1.15rem, 1.7vw, 1.55rem); font-weight: var(--w-light); letter-spacing: -0.01em; margin-top: 0.4rem; line-height: 1.25; }@media (min-width: 900px) {
+  .intro__label { grid-column: 1 / span 3; padding-top: 0.9rem; }
+  .intro__statement { grid-column: 4 / -1; margin-top: 0; margin-left: -5vw; }
+  .intro__fig--tall { grid-column: 1 / span 5; grid-row: 1; align-self: stretch; display: grid; }
+  /* La foto conserva su proporción 4:5, pero nunca es más corta que el texto de al lado (tablet horizontal) */
+  .intro__fig--tall .media { width: 100%; min-width: 0; min-height: 100%; }
+  .intro__text { grid-column: 7 / span 5; grid-row: 1; padding-top: 0; } /* el texto arranca a la altura de la foto */
+  .intro__text > :first-child { margin-top: -0.33em; } /* compensa el espacio de línea: el borde de las letras toca la línea de la foto */
+  .intro__fig--small { grid-column: 9 / -1; grid-row: 2; width: 100%; align-self: end; }
+}
+/* Saltos de línea fijos de «El estudio»: solo donde los renglones caben completos */
+.br-wide, .br-st { display: none; }
+/* Tablet y escritorio: el título siempre cabe en sus tres renglones */
+@media (min-width: 768px) {
+  .br-st { display: inline; }
+  .intro__statement { white-space: nowrap; }
+}
+/* Tablet vertical (una columna): todos los párrafos caben con sus cortes */
+@media (min-width: 768px) and (max-width: 899.98px) {
+  .br-wide { display: inline; }
+  .hero__aside { max-width: none; }
+}
+/* PC con pantalla de 1200 a 1399 px (con mouse, no en tablet): los mismos cortes que en escritorio.
+   La letra se ajusta al ancho de su columna (unidades cqi) solo lo necesario para que cada renglón quepa. */
+@media (min-width: 1200px) and (max-width: 1399.98px) and (hover: hover) and (pointer: fine) {
+  .br-wide { display: inline; }
+  .hero__aside { container-type: inline-size; }
+  .hero__lead { font-size: min(17px, calc(100cqi / 31.4)); }
+  .hero__lead > span { display: block; white-space: nowrap; }
+  .intro__fig--tall { width: 88%; }
+  .intro__text { grid-column: 7 / -1; container-type: inline-size; }
+  .intro__text .lead { font-size: min(var(--fs-lead), calc(100cqi / 28.1)); white-space: nowrap; }
+  .intro__text p:not(.lead) { font-size: min(17px, calc(100cqi / 34.2)); white-space: nowrap; }
+}
+/* Tablet horizontal: la foto con la misma proporción que en escritorio */
+@media (min-width: 900px) and (max-width: 1399px) {
+  .intro__fig--tall { align-self: start; }
+  .intro__fig--tall .media { aspect-ratio: 538 / 624; min-height: 0; }
+}
+/* Laptop: la foto crece lo necesario para terminar a la altura del texto */
+@media (min-width: 1200px) and (max-width: 1399px) {
+  .intro__fig--tall { align-self: stretch; }
+  .intro__fig--tall .media { min-height: 100%; }
+}
+@media (min-width: 1400px) {
+  .br-wide, .br-st { display: inline; }
+  .intro__statement { grid-column: 4 / -1; width: max-content; margin-left: 0; white-space: nowrap; }
+  .intro__fig--tall { align-self: start; width: 90%; }
+  .intro__fig--tall .media { aspect-ratio: 538 / 624; min-height: 0; }
+  /* La columna de texto mide lo que su renglón más largo: las líneas divisorias terminan donde termina el texto */
+  .intro__text { grid-column: 7 / -1; justify-self: start; width: max-content; max-width: 100%; }
+  .facts { grid-template-columns: repeat(3, minmax(0, 1fr)) 0.27fr; }
+}
+
+/* Servicios --------------------------------------------------------------- */
+/* Etiqueta apilada, igual que en «Lo que nos distingue» */
+.svc .section-head .eyebrow { flex-direction: column; align-items: flex-start; gap: 0.35rem; }
+.svc__layout { display: grid; gap: var(--gap); }
+.svc__stage { display: none; }
+.svc__item { position: relative; display: grid; grid-template-columns: 3.25rem 1fr; padding-block: 2rem; border-top: 1px solid var(--line); }
+.svc__item:last-child { border-bottom: 1px solid var(--line); }
+.svc__thumb { grid-column: 1 / -1; aspect-ratio: 3 / 2; overflow: hidden; margin-bottom: 1.5rem; }
+.svc__thumb img { width: 100%; height: 100%; object-fit: cover; }
+.svc__num { font-size: var(--fs-micro); font-weight: var(--w-medium); letter-spacing: 0.18em; padding-top: 0.75rem; color: var(--stone); }
+.svc__name { font-size: clamp(1.65rem, 3vw, 3rem); font-weight: var(--w-light); line-height: 1.08; letter-spacing: -0.025em; transition: color 0.6s ease; }
+.svc__name a::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+.svc__name a:focus-visible { outline: none; }
+.svc__item:has(a:focus-visible) { outline: 1px solid var(--charcoal); outline-offset: 6px; }
+.svc__detail { grid-column: 2; display: grid; gap: 1.25rem; justify-items: start; margin-top: 1rem; color: var(--ink-soft); max-width: 34rem; }
+
+@media (min-width: 900px) {
+  .svc__layout { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: start; }
+  .svc__stage {
+    /* La imagen ocupa exactamente el alto de la lista: de la primera pleca a la última */
+    display: block; position: relative; align-self: stretch;
+    overflow: hidden; background: var(--charcoal);
+  }
+  /* Encuadre del pasillo curvo: muro izquierdo en primer plano y el pasillo al fondo */
+  .svc__frame[data-svc-frame="iluminacion"] img { object-position: 16% 50%; }
+  .svc__frame { position: absolute; inset: 0; opacity: 0; transition: opacity 1s ease; }
+  .svc__frame img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.08); transition: transform 2.4s var(--ease); }
+  .svc__frame.is-active { opacity: 1; }
+  .svc__frame.is-active img { transform: scale(1); }
+  .svc__counter { position: absolute; left: 1.5rem; bottom: 1.25rem; z-index: 2; color: var(--ivory); font-size: var(--fs-micro); letter-spacing: 0.2em; }
+  /* Lista a la izquierda; título e imagen forman una columna a la derecha, alineados en el mismo borde
+     (columna 7 + dos medianiles, para que «un solo responsable.» quepa en una línea) */
+  .svc { --svc-inset: calc(var(--gap) * 2); }
+  .svc .section-head { margin-left: calc((100% + var(--gap)) * 6 / 12 + var(--svc-inset)); max-width: none; }
+  .svc .section-head__text { max-width: none; text-wrap: pretty; }
+  .svc__list { grid-column: 1 / span 6; grid-row: 1; }
+  .svc__stage { grid-column: 7 / -1; grid-row: 1; margin-left: var(--svc-inset); }
+  .svc__thumb { display: none; }
+  .svc__item { grid-template-columns: 4.5rem 1fr; padding-block: 2.4rem; cursor: pointer; }
+  .svc__name { color: var(--stone); }
+  .svc__item.is-active .svc__name, .svc__item:hover .svc__name { color: var(--ink); }
+  .svc__detail { display: grid; grid-template-rows: 0fr; margin-top: 0; opacity: 0; transition: grid-template-rows 0.8s var(--ease), opacity 0.6s ease, margin-top 0.8s var(--ease); }
+  .svc__detail > * { min-height: 0; }
+  .svc__detail { gap: 0; }
+  .svc__detail > span { display: none; }
+  .svc__item.is-active .svc__detail { grid-template-rows: 1fr; opacity: 1; margin-top: 1.25rem; }
+  .svc__detail p { overflow: hidden; }
+}
+/* Pantallas bajas (laptops): la imagen se limita al alto visible y acompaña al bajar */
+@media (min-width: 900px) and (max-height: 800px) {
+  .svc__stage { position: sticky; top: calc(var(--header-h) + 2rem); max-height: calc(100vh - var(--header-h) - 4rem); }
+}
+.svc__item .link-arrow { margin-top: 0.25rem; }
+
+/* Proyectos destacados ---------------------------------------------------- */
+.featured__head { display: grid; gap: 2rem; margin-bottom: clamp(3.5rem, 7vw, 7rem); }
+.featured__head > div:first-child { display: grid; gap: 1.5rem; }
+.featured__aside { display: grid; gap: 1.5rem; justify-items: start; color: var(--ink-soft-dark); max-width: 28rem; }
+/* Encabezado apilado a la izquierda: etiqueta apilada, título y, debajo, la frase con el enlace a la derecha */
+.featured__head .eyebrow { flex-direction: column; align-items: flex-start; gap: 0.35rem; }
+.featured__aside .demo-tag { display: block; margin: 0.6rem 0 0; padding: 0; border: 0; opacity: 1; font-size: 0.75rem; letter-spacing: 0.12em; color: var(--stone); }
+.featured__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: clamp(3.5rem, 7vw, 6rem); }
+.feat { grid-column: 1 / -1; }
+.feat--2 { grid-column: 3 / -1; }
+.feat--3 { grid-column: 1 / span 10; }
+.feat__link { display: block; }
+.feat__media { overflow: hidden; aspect-ratio: 4 / 3; background: #333; }
+.feat__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.6s var(--ease), opacity 0.6s ease; }
+.feat__link:hover .feat__media img { transform: scale(1.045); }
+.feat--2 .feat__media { aspect-ratio: 3 / 4; }
+.feat--3 .feat__media { aspect-ratio: 4 / 5; }
+.feat--4 .feat__media { aspect-ratio: 16 / 11; }
+.feat__caption { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr) auto; align-items: baseline; column-gap: 0.5rem; padding-top: 1.25rem; }
+.feat__num { font-size: var(--fs-micro); letter-spacing: 0.18em; color: var(--stone); }
+.feat__name { font-size: clamp(1.25rem, 1.8vw, 1.65rem); font-weight: var(--w-light); letter-spacing: -0.01em; line-height: 1.25; }
+.feat__meta { grid-column: 2 / -1; font-size: var(--fs-micro); letter-spacing: 0.16em; text-transform: uppercase; color: var(--stone); margin-top: 0.4rem; }
+.feat__more { grid-column: 3; grid-row: 1; font-size: var(--fs-micro); letter-spacing: 0.18em; text-transform: uppercase; color: var(--ivory); border-bottom: 1px solid currentColor; }
+@media (hover: hover) and (min-width: 900px) {
+  .feat__more { opacity: 0; transform: translateX(-8px); transition: opacity 0.5s ease, transform 0.7s var(--ease); }
+  .feat__link:hover .feat__more, .feat__link:focus-visible .feat__more { opacity: 1; transform: none; }
+}
+@media (min-width: 900px) {
+  .featured__head { gap: 1.75rem; }
+  .featured__aside { display: flex; justify-content: space-between; align-items: first baseline; gap: 2rem; max-width: none; }
+  .featured__aside p { max-width: 38rem; }
+  .featured__aside .link-arrow { flex-shrink: 0; }
+  .feat--1 { grid-column: 1 / span 7; }
+  .feat--2 { grid-column: 9 / span 4; margin-top: clamp(5rem, 11vw, 11rem); }
+  .feat--3 { grid-column: 2 / span 4; }
+  .feat--4 { grid-column: 7 / span 6; margin-top: clamp(4rem, 10vw, 10rem); }
+}
+
+/* Diferenciadores --------------------------------------------------------- */
+.why__head { display: grid; gap: 2rem; }
+/* Etiqueta apilada: número y línea arriba, texto debajo */
+.why__head .eyebrow { flex-direction: column; align-items: flex-start; gap: 0.35rem; }
+.formula { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.28em; font-size: var(--fs-h2); font-weight: var(--w-light); line-height: 1.02; letter-spacing: -0.045em; }
+.formula__op { color: var(--stone); font-weight: 200; }
+.formula__break { flex-basis: 100%; height: 0; } /* salto de línea después de «Tiempo +» */
+.js .formula > span { display: inline-block; opacity: 0; transform: translateY(0.35em); transition: opacity 1s ease, transform 1.3s var(--ease); }
+.js .formula > span:nth-child(2) { transition-delay: 0.12s; }
+.js .formula > span:nth-child(3) { transition-delay: 0.24s; }
+.js .formula > span:nth-child(4) { transition-delay: 0.36s; }
+.js .formula > span:nth-child(5) { transition-delay: 0.48s; }
+.js .formula > span:nth-child(6) { transition-delay: 0.6s; }
+.js .formula > span:nth-child(7) { transition-delay: 0.72s; }
+.js .formula > span:nth-child(8) { transition-delay: 0.84s; }
+.js .formula.is-in > span { opacity: 1; transform: none; }
+.why__intro { text-wrap: pretty; color: var(--ink-soft); max-width: 30rem; font-size: var(--fs-lead); font-weight: var(--w-light); line-height: 1.5; }
+.values { display: grid; gap: 2.75rem var(--gap); margin-top: clamp(4rem, 8vw, 7.5rem); }
+.values__item { display: grid; gap: 0.85rem; align-content: start; padding-top: 1.75rem; border-top: 1px solid var(--line); }
+.values__num { font-size: var(--fs-micro); font-weight: var(--w-medium); letter-spacing: 0.2em; color: var(--stone); }
+.values__item h3 { font-size: 1.3rem; font-weight: var(--w-roman); letter-spacing: -0.01em; line-height: 1.3; }
+.values__item p { color: var(--ink-soft); max-width: 26rem; }
+@media (min-width: 640px) { .values { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) {
+  .why__head { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
+  .why__head > * { grid-column: 1 / -1; }
+  /* Frase pegada al borde derecho de la retícula, con el corte de línea después de «proyecto:» */
+  .why__intro { grid-column: 8 / -1; justify-self: end; max-width: 21.2em; margin-top: -0.75rem; }
+  .values { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) { .js .formula > span { opacity: 1; transform: none; } }
+
+/* Equipo ------------------------------------------------------------------ */
+.team { padding-bottom: calc(var(--section) + 2rem); }
+.team__layout { display: grid; }
+.team__media .media { aspect-ratio: 4 / 3; }
+.team__card { position: relative; z-index: 2; display: grid; gap: 1.5rem; background: var(--ivory); padding: clamp(1.75rem, 4vw, 4rem); margin: -3rem 0.75rem 0; }
+.team__card p { color: var(--ink-soft); }
+/* Celular: «Un equipo multidisciplinario, / de la mesa de diseño / a la obra.» La tarjeta reduce su margen
+   interior lateral a 20 px y la letra se ajusta al ancho de la pantalla solo lo necesario para que el primer
+   renglón quepa (la tarjeta deja ~119 px de márgenes). */
+@media (max-width: 767.98px) {
+  .team__card { padding-inline: 20px; }
+  #team-title { font-size: min(24.8px, calc((100vw - 119px) / 12.4)); }
+}
+/* Etiqueta apilada («05 ——» arriba, «Equipo» abajo), igual que en las demás secciones */
+.team__card .eyebrow { flex-direction: column; align-items: flex-start; gap: 0.35rem; }
+.team__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); font-size: var(--fs-micro); font-weight: var(--w-medium); letter-spacing: 0.16em; text-transform: uppercase; }
+/* Celular: una sola columna, cada disciplina en su renglón (en dos columnas se partían y se amontonaban) */
+@media (max-width: 767.98px) { .team__list { grid-template-columns: minmax(0, 1fr); gap: 0.85rem; } }
+/* Tablet horizontal (900–1279 px): la tarjeta es angosta y «ARQUITECTÓNICO» no cabe en media columna; una sola columna */
+@media (min-width: 900px) and (max-width: 1279.98px) { .team__list { grid-template-columns: minmax(0, 1fr); gap: 0.85rem; } }
+@media (min-width: 900px) {
+  .team__layout { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
+  .team__media { grid-column: 1 / span 8; grid-row: 1; }
+  .team__media .media { aspect-ratio: 16 / 11; }
+  .team__card { grid-column: 7 / -1; grid-row: 1; align-self: end; margin: 0 0 calc(-1 * clamp(3rem, 6vw, 6rem)); }
+  /* Mismo espacio arriba de la foto que debajo de la tarjeta (la tarjeta sobresale de la foto hacia abajo) */
+  .team { padding-top: calc(var(--section) + 2rem - clamp(3rem, 6vw, 6rem)); }
+}
+
+/* Trayectoria ------------------------------------------------------------- */
+.record__layout { display: grid; gap: 3rem; }
+.record__head { display: grid; gap: 1.5rem; }
+.record__head .h2 { max-width: 14ch; }
+@media (min-width: 360px) { .record__head .h2 { max-width: none; } } /* renglones fijos: «Proyectos / en ocho entidades / del país.» */
+.record__stats { display: grid; gap: 2.5rem var(--gap); border-top: 1px solid var(--line); padding-top: 2.5rem; }
+.record__stats > div { display: grid; gap: 0.5rem; align-content: start; }
+.record__stats dt { font-size: var(--fs-micro); font-weight: var(--w-medium); letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-soft); order: 2; }
+.record__stats dd { font-size: clamp(4.5rem, 10vw, 10rem); font-weight: var(--w-light); line-height: 0.9; letter-spacing: -0.06em; order: 1; font-variant-numeric: tabular-nums; }
+.record__stats dd sup { font-size: 0.4em; vertical-align: baseline; line-height: 0; color: var(--stone); margin-left: 0.05em; }
+.record__stats p { order: 3; color: var(--ink-soft); font-size: var(--fs-small); max-width: 18rem; }
+.record__states { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); align-self: end; counter-reset: st; font-size: clamp(1rem, 1.35vw, 1.2rem); font-weight: var(--w-light); }
+.record__states li { counter-increment: st; display: flex; gap: 0.9rem; align-items: baseline; padding-block: 0.8rem; border-top: 1px solid var(--line); }
+.record__states li::before { content: counter(st, decimal-leading-zero); font-size: var(--fs-micro); letter-spacing: 0.16em; color: var(--stone); }
+@media (max-width: 359.98px) { .record__states li { gap: 0.5rem; } } /* «Baja California» cabe en su columna */
+@media (min-width: 900px) {
+  .record__layout { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: clamp(3rem, 6vw, 6rem); }
+  .record__head { grid-column: 1 / span 6; }
+  .record__states { grid-column: 7 / -1; grid-row: 1; }
+  .record__stats { grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 599px) { .feat__more { display: none; } .feat__caption { grid-template-columns: 2.25rem minmax(0, 1fr); } }
+/* Tablet horizontal: las tarjetas son angostas; sin «Ver proyecto» (toda la tarjeta es enlace) el nombre y las categorías caben */
+@media (min-width: 900px) and (max-width: 1199.98px) { .feat__more { display: none; } .feat__caption { grid-template-columns: 2.75rem minmax(0, 1fr); } }
+
+/* ---------- Especialistas (equipo, contenido de ejemplo) ---------- */
+/* Celular: «Especialistas que trabajan / como un solo equipo.» en dos renglones. La letra se ajusta
+   al ancho de la pantalla solo lo necesario (el título ocupa el ancho menos ~55 px de márgenes). */
+@media (max-width: 767.98px) {
+  #people-title { font-size: min(var(--fs-h2), calc((100vw - 55px) / 10.95)); }
+}
+.people__grid { display: grid; gap: clamp(2rem, 3vw, 2.5rem) var(--gap); grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); list-style: none; padding: 0; }
+.member__photo { position: relative; aspect-ratio: 4 / 5; display: grid; place-items: center; overflow: hidden; background: var(--charcoal); }
+.member__photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(0, 0, 0, 0.28)); opacity: 0; transition: opacity 0.8s var(--ease); }
+.member:hover .member__photo::after { opacity: 1; }
+.member__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); transition: filter 0.8s var(--ease), transform 1.2s var(--ease); }
+.member:hover .member__photo img { filter: grayscale(0); transform: scale(1.04); }
+.member__initials { font-family: var(--font-script); font-size: clamp(2.75rem, 4vw, 3.75rem); color: var(--stone-light); opacity: 0.45; letter-spacing: 0.04em; }
+.member__role { margin-top: 1.4rem; font-size: var(--fs-micro); font-weight: var(--w-medium); letter-spacing: 0.16em; text-transform: uppercase; color: var(--stone); }
+.member__name { margin-top: 0.45rem; font-size: 1.25rem; font-weight: var(--w-light); letter-spacing: -0.01em; }
+.member__bio { margin-top: 0.6rem; color: var(--ink-soft); max-width: 30ch; }
+
+/* ---------- Aviso de catálogos ---------- */
+.catalog-teaser-wrap { padding-bottom: var(--section); }
+.catalog-teaser { display: grid; gap: 2rem; align-items: center; padding: clamp(2rem, 4.5vw, 4rem); background: var(--ivory); border: 1px solid var(--line); color: var(--ink); text-decoration: none; transition: box-shadow 0.6s var(--ease); }
+.catalog-teaser:hover { box-shadow: 0 24px 60px -30px rgba(41, 41, 41, 0.35); }
+.catalog-teaser__stack { display: flex; padding-inline: 0.5rem; }
+.catalog-teaser__stack img { width: clamp(4.5rem, 6vw, 5.5rem); aspect-ratio: 3 / 4; height: auto; object-fit: cover; border: 3px solid var(--ivory); box-shadow: 0 10px 25px rgba(41, 41, 41, 0.14); transition: transform 0.6s var(--ease); }
+.catalog-teaser__stack img + img { margin-left: -2.25rem; }
+.catalog-teaser__stack img:nth-child(1) { transform: rotate(-4deg); }
+.catalog-teaser__stack img:nth-child(2) { position: relative; z-index: 1; transform: translateY(-4px); }
+.catalog-teaser__stack img:nth-child(3) { transform: rotate(4deg); }
+.catalog-teaser:hover .catalog-teaser__stack img:nth-child(1) { transform: rotate(-8deg) translateX(-10px); }
+.catalog-teaser:hover .catalog-teaser__stack img:nth-child(3) { transform: rotate(8deg) translateX(10px); }
+.catalog-teaser__text p { margin-top: 0.6rem; color: var(--ink-soft); max-width: 52ch; }
+.catalog-teaser:hover .link-arrow > span { animation: underline 0.9s var(--ease); }
+.catalog-teaser:hover .link-arrow .icon-arrow { transform: translateX(5px); }
+@media (min-width: 900px) {
+  .catalog-teaser { grid-template-columns: auto 1fr auto; column-gap: clamp(2.5rem, 4vw, 3.5rem); }
+}
+
+/* Celular: «Proyectos seleccionados» en un renglón (desde 420 px) sin llegar al borde: ocupa como máximo ~88 % del ancho */
+@media (min-width: 420px) and (max-width: 767.98px) { #featured-title { font-size: min(var(--fs-h2), calc((100vw - 40px) * 0.88 / 10.23)); } }
+
+/* Inicio en celular (menos de 768 px): recorrido más corto -------------------
+   Orden: portada · El estudio · Portafolio · Servicios · … En tablet y PC no cambia nada. */
+.num-ph, .why__cta { display: none; }
+@media (max-width: 767.98px) {
+  .num-pc { display: none; }
+  .num-ph { display: inline; }
+  .page-home main { display: flex; flex-direction: column; }
+  .page-home main > * { order: 2; }
+  .page-home main > .hero, .page-home main > .intro { order: 0; }
+  .page-home main > .featured { order: 1; }
+
+  /* Portafolio: carrusel que se desliza de lado; la orilla de la siguiente foto invita a deslizar */
+  .featured__head { margin-bottom: 2.25rem; }
+  .featured__grid {
+    display: flex; gap: 1rem; margin-inline: calc(-1 * var(--pad)); padding-inline: var(--pad);
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad); overscroll-behavior-x: contain; scrollbar-width: none;
+  }
+  .featured__grid::-webkit-scrollbar { display: none; }
+  .feat { flex: 0 0 min(78vw, 22rem); min-width: 0; scroll-snap-align: start; }
+  .js .feat[data-reveal] { opacity: 1; transform: none; }
+  .feat .feat__media { aspect-ratio: 4 / 5; }
+  .feat__caption { grid-template-columns: 2.25rem minmax(0, 1fr); padding-top: 1rem; }
+  .feat__more { grid-column: 2; grid-row: auto; justify-self: start; margin-top: 0.9rem; }
+
+  /* Lo que nos distingue: los seis puntos; la explicación se abre al tocar cada uno (home.js). Al final, botón para cotizar */
+  .values { gap: 0 var(--gap); margin-top: 2.5rem; border-bottom: 1px solid var(--line); }
+  .values__item { grid-template-columns: 2.25rem minmax(0, 1fr); align-items: baseline; gap: 0; padding-block: 0.95rem; }
+  .values__item h3 { font-size: 1.1rem; }
+  .values__item:has(.values__toggle) { padding-block: 0; }
+  .values__toggle {
+    position: relative; display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; min-height: 3.35rem; padding: 0;
+    font: inherit; letter-spacing: inherit; text-align: left; -webkit-tap-highlight-color: transparent;
+  }
+  .values__toggle::before { content: ''; position: absolute; inset: 0 0 0 -2.25rem; } /* el número también se puede tocar */
+  .values__toggle:focus-visible { outline-offset: -2px; }
+  .values__sign { position: relative; flex: none; width: 0.85rem; height: 0.85rem; color: var(--stone); }
+  .values__sign::before, .values__sign::after { content: ''; position: absolute; left: 0; top: 50%; width: 100%; height: 1px; background: currentColor; transition: transform 0.4s var(--ease); }
+  .values__sign::after { transform: rotate(90deg); }
+  .values__toggle[aria-expanded='true'] .values__sign::after { transform: none; }
+  .values__item p { grid-column: 2; padding: 0 1.75rem 1.25rem 0; text-wrap: pretty; }
+  .values__item p br.lb { display: none; }
+  .values__item p[hidden] { display: none; }
+  .values__item p:not([hidden]) { animation: value-in 0.4s ease; }
+  .why__cta { display: block; margin-top: 2.25rem; }
+
+  /* Especialistas: carrusel, igual que el Portafolio */
+  .people__grid {
+    display: flex; gap: 1rem; margin-inline: calc(-1 * var(--pad)); padding-inline: var(--pad);
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad); overscroll-behavior-x: contain; scrollbar-width: none;
+  }
+  .people__grid::-webkit-scrollbar { display: none; }
+  .member { flex: 0 0 min(68vw, 18rem); min-width: 0; scroll-snap-align: start; }
+  .js .member[data-reveal] { opacity: 1; transform: none; }
+}
+@keyframes value-in { from { opacity: 0; } }
+
+/* Portada: un poco más oscura detrás del titular (tablet horizontal y PC), para que «en un solo proyecto.» destaque sobre la madera */
+@media (min-width: 900px) {
+  .hero__shade::before { content: ''; position: absolute; inset: 0; background: linear-gradient(to right, rgba(22, 21, 20, 0.4) 0%, rgba(22, 21, 20, 0.4) 62%, rgba(22, 21, 20, 0) 96%); }
+}
+/* Pantallas horizontales bajas (tablet horizontal): título y márgenes más compactos para que la lista de servicios se vea completa */
+@media (min-width: 900px) and (max-width: 1399.98px) and (max-height: 850px) {
+  .hero__title { font-size: min(var(--fs-display), 10svh); }
+  .hero__inner { padding-top: calc(var(--header-h) + 2rem); padding-bottom: 1.75rem; }
+  .hero__kicker { margin-bottom: 1rem; }
+  .hero__aside { margin-top: 1.75rem; gap: 1.25rem; }
+}
+
+/* Tablet vertical (768 a 899 px) --------------------------------------------- */
+@media (min-width: 768px) and (max-width: 899.98px) {
+  /* Servicios: foto a la izquierda y texto a la derecha */
+  .svc__item { grid-template-columns: 42% 2.25rem minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 1.5rem; padding-block: 1.75rem; }
+  .svc__thumb { grid-column: 1; grid-row: 1 / span 2; aspect-ratio: 4 / 3; margin-bottom: 0; }
+  .svc__num { grid-column: 2; padding-top: 0.6rem; }
+  .svc__name { grid-column: 3; margin-left: -1rem; }
+  .svc__detail { grid-column: 3; margin-left: -1rem; align-content: start; }
+  .svc__detail p { text-wrap: pretty; }
+  .svc__detail br.lb { display: none; } /* los saltos fijos eran para el texto a todo lo ancho */
+  /* Proyectos: dos columnas */
+  .featured__grid { row-gap: 3rem; }
+  .feat { grid-column: span 6; }
+  .feat .feat__media { aspect-ratio: 4 / 5; }
+  .feat__more { display: none; }
+  .feat__caption { grid-template-columns: 2.25rem minmax(0, 1fr); }
+}
+
+/* Ajustes tomados del PSD (2026-12-14) ---------------------------------------
+   Equipo, 1366–1507 px: el párrafo queda en 4 renglones; la tarjeta conserva su alto y el texto queda centrado. */
+@media (min-width: 1366px) and (max-width: 1507.98px) { .team__card { padding-block: 4.5rem; } }
+/* Cierre «Cada gran espacio…» de Inicio, desde 900 px: alto fijo de 600 px (no depende del alto de la pantalla).
+   Centrado contando el botón: 88 px arriba de «Regula la luz» = 88 px debajo del teléfono; el título, a media altura. */
+@media (min-width: 900px) {
+  .page-home .cta-band__inner { min-height: 600px; padding-block: 88px; align-content: stretch; }
+  .page-home .cta-band__title { align-self: center; }
+  .page-home .cta-band__aside { align-self: end; }
+  .page-home .cta-light { top: 88px; }
+}
+
+/* Ajustes tomados del PSB de celular (2026-12-15) ----------------------------
+   Inicio, menos de 768 px: contenido centrado en cada sección y cierre más compacto. Medidas del PSB ÷ 3.6923. */
+@media (max-width: 767.98px) {
+  /* El estudio: foto un poco más chica, centrada */
+  .intro__fig--tall { margin-inline: 12px; }
+  .intro { padding-bottom: calc(var(--section) - 10.5px); }
+  .svc, .why { padding-bottom: calc(var(--section) + 3.5px); }
+  /* Equipo: mismo espacio arriba y abajo */
+  .team { padding-block: calc(var(--section) + 16px); }
+  .people { padding-top: calc(var(--section) - 2px); padding-bottom: calc(var(--section) - 33px); }
+  .catalog-teaser-wrap { padding-bottom: calc(var(--section) + 3px); }
+  /* Cierre: el alto depende del contenido (680 px a 390 px de ancho), no de la pantalla; 94 px arriba de «Regula la luz» = 94 px debajo del teléfono */
+  .page-home .cta-band__inner { min-height: 0; padding-top: 202.5px; padding-bottom: 83.5px; }
+  .page-home .cta-band__aside .btn-row { row-gap: calc(1rem + 15.5px); }
+  .page-home .cta-band__media img { height: calc(100% + 63px); margin-top: -63px; } /* la foto conserva su tamaño y se recorta arriba */
+  .page-home .cta-light { top: 94px; }
+  .page-home .cta-light__panel { position: absolute; right: 0; bottom: calc(100% + 0.5rem); } /* la barra se abre hacia arriba: no tapa el título */
+}
+
+/* Celular: «Cinco disciplinas» en renglones compactos (foto pequeña, nombre y flecha); el detalle está en Servicios */
+@media (max-width: 767.98px) {
+  .svc__item { grid-template-columns: 5.5rem minmax(0, 1fr) auto; grid-template-rows: 1fr auto auto 1fr; column-gap: 0.9rem; align-items: center; padding-block: 1rem; }
+  .svc__thumb { grid-column: 1; grid-row: 1 / -1; aspect-ratio: 1; margin-bottom: 0; }
+  .svc__num { grid-column: 2; grid-row: 2; padding-top: 0; }
+  .svc__name { grid-column: 2; grid-row: 3; margin-top: 0.3rem; font-size: 1.15rem; font-weight: var(--w-roman); line-height: 1.25; letter-spacing: -0.01em; }
+  .svc__detail { grid-column: 3; grid-row: 1 / -1; margin-top: 0; }
+  .svc__detail p, .svc__detail .link-arrow > span { display: none; }
+  .svc__item .link-arrow { margin-top: 0; }
+}
+
+/* Celular: Equipo y Especialistas son una sola sección, cifras de Trayectoria en una fila, etiquetas iguales
+   (número arriba, texto debajo) y botón para cotizar después del Portafolio */
+.featured__cta { display: none; }
+@media (max-width: 767.98px) {
+  .featured__cta { display: block; margin-top: 2.5rem; }
+  .featured__aside .demo-tag { font-size: 0.75rem; letter-spacing: 0.1em; }
+  .page-home main .section .eyebrow { flex-direction: column; align-items: flex-start; gap: 0.35rem; }
+
+  .team { padding-bottom: 0; }
+  .team__list { display: none; } /* las cuatro áreas están en las tarjetas de abajo */
+  .people { background: var(--warm); padding-top: 2.25rem; }
+  .people .section-head { margin-bottom: 1.25rem; }
+  .people .section-head > div, .people__text { display: none; }
+
+  .record__layout { gap: 2.25rem; }
+  .record__stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; padding-top: 1.75rem; }
+  .record__stats dd { font-size: clamp(2.75rem, 14vw, 4rem); }
+  .record__stats dt { font-size: 0.82rem; font-weight: var(--w-book); letter-spacing: 0; text-transform: none; line-height: 1.35; }
+  .record__stats p { display: none; } /* ya se dice en El estudio */
+}
+
+/* Correcciones PC, tablet y celular (2026-12-21) */
+/* Tablet: los cuatro especialistas en 2 × 2 (vertical) o en una fila (horizontal), sin nadie solo */
+@media (min-width: 768px) and (max-width: 899.98px) { .people__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .member__photo { aspect-ratio: 1; } }
+@media (min-width: 900px) and (max-width: 1199.98px) { .people__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* Tablet vertical: las tres cifras en una fila */
+@media (min-width: 768px) and (max-width: 899.98px) { .record__stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Tablet horizontal: la lista de servicios de la portada se toca con facilidad */
+@media (min-width: 900px) and (max-width: 1199.98px) { .hero__index a { position: relative; } .hero__index a::after { content: ''; position: absolute; inset: -0.4rem 0; } }
+/* Celular: página más corta. La trayectoria se resume en las cifras de abajo y se detalla en su sección */
+@media (max-width: 767.98px) {
+  .intro__body { margin-top: 2.5rem; row-gap: 2rem; }
+  .intro__fig .media { aspect-ratio: 1; }
+  .intro__trayectoria, .svc .section-head__text { display: none; }
+  .feat .feat__media { aspect-ratio: 1; }
+  .member__photo { aspect-ratio: 1; }
+}
+/* Celulares de pantalla corta: «Solicitar cotización» entra en la primera pantalla */
+@media (max-width: 767.98px) and (max-height: 740px) and (orientation: portrait) {
+  .hero__title { font-size: min(2.5rem, 11vw); }
+  .hero__kicker { margin-bottom: 0.6rem; }
+  .hero__aside { margin-top: 1rem; gap: 1rem; }
+  .hero__lead { font-size: 0.95rem; line-height: 1.5; }
+  .hero__lead br.lb { display: none; }
+  .hero__aside .btn-row { gap: 0.25rem; }
+  .hero__inner { padding-bottom: 1rem; }
+}
+@media (max-width: 767.98px) and (max-height: 600px) and (orientation: portrait) { .hero__kicker { display: none; } .hero__lead { font-size: 0.9rem; } }
+/* Etiquetas largas: menos espacio entre letras para que sigan en un renglón */
+.team__list, .feat__meta { letter-spacing: 0.1em; }
+/* Celular horizontal: portada compacta */
+@media (max-width: 1023px) and (max-height: 480px) and (orientation: landscape) {
+  .hero__inner { padding-top: calc(var(--header-h) + 0.5rem); padding-bottom: 1rem; }
+  .hero__kicker, .hero__index, .hero__scroll { display: none; }
+  .hero__title { font-size: min(2.1rem, 9svh); }
+  .hero__title .br-phone { display: none; }
+  .hero__aside { grid-column: 1 / -1; grid-row: auto; max-width: 36rem; margin-top: 0.75rem; gap: 0.75rem; }
+  .hero__lead { font-size: 0.9rem; line-height: 1.45; }
+  .hero__lead br.lb { display: none; }
+  .hero__aside .btn-row { flex-direction: row; align-items: center; }
+  .hero__aside .btn { min-height: 2.75rem; }
+}
+/* Celular: el regulador dice para qué sirve, arriba de la barra */
+@media (max-width: 767.98px) {
+  .dimmer { top: calc(var(--header-h) + 1.5rem); }
+  .dimmer__label { width: auto; height: auto; overflow: visible; clip-path: none; top: -0.7rem; left: 0; margin: 0; line-height: 1.2; }
+  .hero__inner { padding-top: calc(var(--header-h) + 7.85rem); }
+}
+@media (max-width: 767.98px) and (max-height: 740px) and (orientation: portrait) {
+  .dimmer { top: calc(var(--header-h) + 0.9rem); }
+  .dimmer .link-arrow, .dimmer__name { display: none; } /* el servicio sigue en la lista de abajo */
+  .hero__inner { padding-top: calc(var(--header-h) + 4.5rem); }
+}
+@media (max-width: 1023px) and (max-height: 480px) and (orientation: landscape) {
+  .dimmer { left: auto; right: var(--pad); width: 19rem; }
+  .dimmer .link-arrow, .dimmer__name { display: none; }
+  .dimmer::before { inset: 0; }
+  .dimmer__value { min-width: 8.6em; }
+  .dimmer__range { flex: 1; width: auto; min-width: 0; }
+  .dimmer__label { position: absolute; top: -0.7rem; left: 0; }
+  .dimmer { top: calc(var(--header-h) + 0.9rem); }
+  .hero__inner { padding-top: calc(var(--header-h) + 0.5rem); }
+}
+@media (min-width: 768px) and (max-width: 1023px) and (max-height: 480px) and (orientation: landscape) {
+  .dimmer { top: calc(var(--header-h) + 1.1rem); }
+  .dimmer::before { inset: -1.2rem 0 0; }
+  .dimmer__label { left: 1.1rem; }
+}

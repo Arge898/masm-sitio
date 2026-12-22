@@ -1,0 +1,9 @@
+# Archivos que no van al sitio
+*.zip
+*.psd
+*.psb
+*.log
+.env*
+.DS_Store
+Thumbs.db
+desktop.ini

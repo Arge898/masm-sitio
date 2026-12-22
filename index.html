@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MASM | Iluminación, arquitectura y construcción en CDMX</title>
+<meta name="description" content="Iluminación arquitectónica, arquitectura, construcción e integración de control, audio, WiFi y CCTV en Ciudad de México. Más de 10 años de experiencia.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.masm.me/">
+<meta name="theme-color" content="#292929">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:site_name" content="MASM">
+<meta property="og:title" content="MASM | Iluminación, arquitectura y construcción en CDMX">
+<meta property="og:description" content="Iluminación arquitectónica, arquitectura, construcción e integración de control, audio, WiFi y CCTV en Ciudad de México. Más de 10 años de experiencia.">
+<meta property="og:url" content="https://www.masm.me/">
+<meta property="og:image" content="https://www.masm.me/assets/img/og-masm.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/logo/favicon.png">
+<link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+
+<link rel="stylesheet" href="assets/css/base.css?v=89437e36">
+<link rel="stylesheet" href="assets/css/home.css?v=f7b934ab">
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"GeneralContractor","@id":"https://www.masm.me/#organizacion","name":"MASM","url":"https://www.masm.me/","logo":"https://www.masm.me/assets/logo/logotipo-masm-negro.png","image":"https://www.masm.me/assets/img/og-masm.jpg","email":"liliana@masm.me","telephone":"+525534046573","address":{"@type":"PostalAddress","streetAddress":"Yucatán 37","addressLocality":"Tizapán San Ángel, Álvaro Obregón","addressRegion":"Ciudad de México","postalCode":"01090","addressCountry":"MX"},"areaServed":["Ciudad de México","Estado de México","Puebla","Querétaro","Oaxaca","Morelos","Guerrero","Baja California"],"knowsAbout":["Proyectos de iluminación","Arquitectura y construcción","Suministro de equipos y soluciones","Automatización y control de iluminación","Infraestructura tecnológica y seguridad"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"MASM","url":"https://www.masm.me/","inLanguage":"es-MX"}</script>
+</head>
+<body class="page-home has-wip">
+<p class="wip-bar">Sitio web en construcción</p>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="site-header" data-header data-tone="dark">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html" aria-label="MASM, ir al inicio">
+      <img class="brand__logo brand__logo--dark" src="assets/logo/logotipo-masm-negro.svg" width="1510" height="370" alt="MASM">
+      <img class="brand__logo brand__logo--light" src="assets/logo/logotipo-masm-blanco.svg" width="1510" height="370" alt="" aria-hidden="true">
+    </a>
+    <nav class="main-nav" aria-label="Navegación principal">
+      <ul><li><a class="main-nav__link" href="index.html" aria-current="page">Inicio</a></li><li><a class="main-nav__link" href="servicios.html">Servicios</a></li><li><a class="main-nav__link" href="proyectos.html">Proyectos</a></li><li><a class="main-nav__link" href="contacto.html">Contacto</a></li></ul>
+    </nav>
+    <a class="btn btn--outline btn--sm header-cta" href="contacto.html#formulario"><span class="btn__label">Solicitar cotización</span><svg class="icon-arrow" viewBox="0 0 24 12" aria-hidden="true" focusable="false"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-movil" data-menu-toggle>
+      <span class="menu-toggle__text">Menú</span>
+      <span class="menu-toggle__lines" aria-hidden="true"><span></span><span></span></span>
+    </button>
+  </div>
+</header>
+<div class="mobile-menu" id="menu-movil" data-menu hidden>
+  <nav aria-label="Navegación móvil">
+    <ul class="mobile-menu__list"><li style="--i:0"><a href="index.html" aria-current="page"><span class="mobile-menu__num">01</span>Inicio</a></li><li style="--i:1"><a href="servicios.html"><span class="mobile-menu__num">02</span>Servicios</a></li><li style="--i:2"><a href="proyectos.html"><span class="mobile-menu__num">03</span>Proyectos</a></li><li style="--i:3"><a href="contacto.html"><span class="mobile-menu__num">04</span>Contacto</a></li></ul>
+  </nav>
+  <div class="mobile-menu__foot">
+    <a class="btn btn--light" href="contacto.html#formulario"><span class="btn__label">Solicitar cotización</span><svg class="icon-arrow" viewBox="0 0 24 12" aria-hidden="true" focusable="false"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a>
+    <p><a href="mailto:liliana@masm.me">liliana@masm.me</a><br><a href="tel:+525534046573">+52 55 3404 6573</a></p>
+  </div>
+</div>
+<main id="contenido" tabindex="-1">
+
+<script>
+/* «primera-carga»: al abrir o recargar el inicio (no al volver desde otra página del sitio) la barra de luz sube sola. */
+(function (r) {
+  var n = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0] || {}).type;
+  var inside = document.referrer.indexOf(location.origin + '/') === 0 && n !== 'reload';
+  if (inside || n === 'back_forward' || location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  r.classList.add('primera-carga');
+  setTimeout(function () { r.classList.remove('primera-carga'); }, 6000);
+})(document.documentElement);
+</script>
+<section class="hero" data-hero aria-labelledby="hero-title">
+  <div class="hero__media" data-hero-media>
+    <img class="hero__img" src="assets/img/stock/escalera-helicoidal-calida-1920.webp" srcset="assets/img/stock/escalera-helicoidal-calida-960.webp 960w, assets/img/stock/escalera-helicoidal-calida-1920.webp 1920w" sizes="100vw" width="1920" height="1280" alt="Escalera helicoidal revestida de madera con iluminación integrada en los muros curvos" fetchpriority="high" decoding="async">
+    <img class="hero__img hero__img--blanca" src="assets/img/stock/escalera-helicoidal-luz-dia-1920.webp" srcset="assets/img/stock/escalera-helicoidal-luz-dia-960.webp 960w, assets/img/stock/escalera-helicoidal-luz-dia-1920.webp 1920w" sizes="100vw" width="1920" height="1280" alt="" fetchpriority="high" decoding="async">
+  </div>
+  <div class="hero__shade" aria-hidden="true"></div>
+  <div class="dimmer" data-dimmer>
+    <label class="dimmer__label" for="regulador">Regula la luz</label>
+    <svg class="dimmer__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/></svg>
+    <input class="dimmer__range" id="regulador" type="range" min="0" max="100" step="1" value="35" autocomplete="off" data-dimmer-range>
+    <svg class="dimmer__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></svg>
+    <span class="dimmer__value" aria-hidden="true"><span class="dimmer__name" data-dimmer-name></span><span data-dimmer-value></span></span>
+    <a class="link-arrow" href="servicios.html#automatizacion" data-light data-dimmer-link><span>Llévalo a tu espacio</span><svg class="icon-arrow" viewBox="0 0 24 12" aria-hidden="true" focusable="false"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a>
+  </div>
+  <div class="hero__inner container">
+    <p class="hero__kicker" data-hero-item>MASM <span aria-hidden="true">—</span> Ciudad de México</p>
+    <h1 class="hero__title" id="hero-title">
+      <span class="line"><span>Arquitectura,</span></span>
+      <span class="line"><span>luz y tecnología</span></span>
+      <span class="line line--soft"><span>en un solo <br class="br-phone">proyecto.</span></span>
+    </h1>
+    <div class="hero__aside" data-hero-item>
+      <p class="hero__lead"><span>Diseñamos proyectos de iluminación<br class="lb" data-lb="p367 t1024-1049"> y arquitectura, construimos</span> <span>y ejecutamos<br class="lb" data-lb="p367 tp t925-1119"> la obra, e integramos control, audio, redes<br class="lb" data-lb="p367 t925-1119"> y seguridad.</span><br class="lb" data-lb="tp"> <span>Un mismo equipo, del primer<br class="lb" data-lb="p367 t1024-1049"> trazo a la puesta en marcha.</span></p>
+      <div class="btn-row">
+        <a class="btn btn--light" href="contacto.html#formulario"><span class="btn__label">Solicitar cotización</span><svg class="icon-arrow" viewBox="0 0 24 12" aria-hidden="true" focusable="false"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a>
+        <a class="link-arrow" href="proyectos.html" data-light><span>Ver proyectos</span><svg class="icon-arrow" viewBox="0 0 24 12" aria-hidden="true" focusable="false"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a>
+      </div>
+    </div>
+    <ol class="hero__index" data-hero-item aria-label="Servicios">
+      <li><a href="servicios.html#iluminacion"><span>01</span>Iluminación</a></li><li><a href="servicios.html#arquitectura"><span>02</span>Arquitectura</a></li><li><a href="servicios.html#suministro"><span>03</span>Suministro</a></li><li><a href="servicios.html#automatizacion"><span>04</span>Automatización</a></li><li><a href="servicios.html#infraestructura"><span>05</span>Infraestructura</a></li>
+    </ol>
+  </div>
+  <a class="hero__scroll" href="#estudio" aria-label="Bajar a la presentación"><span></span></a>
+</section>
+
+<section class="intro section" id="estudio" aria-labelledby="intro-title">
+  <div class="container grid">
+    <div class="intro__label"><p class="eyebrow"><span class="eyebrow__num">01</span>El estudio</p></div>
+    <h2 class="intro__statement" id="intro-title" data-light-text>Diseñamos, integramos<br class="br-phone"> y construimos<br class="br-st"> espacios<br class="br-phone"> <span class="hl">con luz propia.</span></h2>
+  </div>
+  <div class="container grid intro__body">
+    <figure class="intro__fig intro__fig--tall" data-reveal="clip">
+      <div class="media" data-parallax="0.06"><img class="" src="assets/img/stock/comedor-colgantes-madera-1920.webp" srcset="assets/img/stock/comedor-colgantes-madera-960.webp 960w, assets/img/stock/comedor-colgantes-madera-1920.webp 1920w" sizes="(min-width: 900px) 40vw, 100vw" width="1920" height="2304" alt="Comedor con cuatro lámparas colgantes de madera y globo opal encendidas sobre una mesa ovalada, con cocina integral al fondo" loading="lazy" decoding="async"></div>
+    </figure>
+    <div class="intro__text" data-reveal="up">
+      <p class="lead">Pensamos la arquitectura, la&nbsp;iluminación<br class="br-wide"> y&nbsp;la&nbsp;tecnología juntas desde el inicio,<br class="br-wide"> y&nbsp;las&nbsp;construimos con el mismo rigor.</p>
+      <p>MASM no solo suministra productos: desarrolla el proyecto,<br class="br-wide"> coordina a las disciplinas, ejecuta la obra e integra los sistemas.<br class="br-wide"> Esa continuidad es la que permite cuidar el resultado final.</p>
+      <p class="intro__trayectoria">Durante más de una década hemos trabajado<br class="lb" data-lb="p390"> para clientes privados<br class="br-wide"> y para los tres órdenes<br class="lb" data-lb="p390"> de gobierno, con proyectos en la Ciudad<br class="lb" data-lb="p390"> de México<br class="br-wide"> y en otros siete estados del país.</p>
+      <dl class="facts">
+        <div><dt>Experiencia</dt><dd>+10 años</dd></div>
+        <div><dt>Clientes</dt><dd>Privados<br> y públicos</dd></div>
+        <div><dt>Cobertura</dt><dd>8 entidades</dd></div>
+      </dl>
+      <a class="link-arrow" href="servicios.html"><span>Conoce nuestros servicios</span><svg class="icon-arrow" viewBox="0 0 24 12" aria-hidden="true" focusable="false"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="svc section section--warm" aria-labelledby="svc-title" data-svc>
+  <div class="container">
+    <header class="section-head">
+      <p class="eyebrow"><span class="eyebrow__num"><span class="num-pc">02</span><span class="num-ph">03</span></span>Servicios</p>
+      <h2 class="h2" id="svc-title" data-split>Cinco disciplinas,<br>un solo responsable.</h2>
+      <p class="section-head__text" data-reveal="fade">Acompañamos cada proyecto en todas sus etapas: diseñamos, suministramos, construimos e integramos.<br class="lb" data-lb="pc1200 tl"> Así, las decisiones técnicas y estéticas se toman a tiempo.</p>
+    </header>
+    <div class="svc__layout">
+      <div class="svc__stage" aria-hidden="true">
+        <div class="svc__frame is-active" data-svc-frame="iluminacion"><img class="" src="assets/img/stock/hero-pasillo-curvo-luz-rasante-1920.webp" srcset="assets/img/stock/hero-pasillo-curvo-luz-rasante-960.webp 960w, assets/img/stock/hero-pasillo-curvo-luz-rasante-1920.webp 1920w" sizes="(min-width: 900px) 45vw, 1px" width="1920" height="1280" alt="" loading="lazy" decoding="async"></div><div class="svc__frame" data-svc-frame="arquitectura"><img class="" src="assets/img/stock/residencia-fachada-nocturna-1920.webp" srcset="assets/img/stock/residencia-fachada-nocturna-960.webp 960w, assets/img/stock/residencia-fachada-nocturna-1920.webp 1920w" sizes="(min-width: 900px) 45vw, 1px" width="1920" height="1080" alt="" loading="lazy" decoding="async"></div><div class="svc__frame" data-svc-frame="suministro"><img class="" src="assets/img/stock/luminarias-colgantes-detalle-1920.webp" srcset="assets/img/stock/luminarias-colgantes-detalle-960.webp 960w, assets/img/stock/luminarias-colgantes-detalle-1920.webp 1920w" sizes="(min-width: 900px) 45vw, 1px" width="1920" height="1280" alt="" loading="lazy" decoding="async"></div><div class="svc__frame" data-svc-frame="automatizacion"><img class="" src="assets/img/stock/panel-regulador-sala-es-1920.webp" srcset="assets/img/stock/panel-regulador-sala-es-960.webp 960w, assets/img/stock/panel-regulador-sala-es-1920.webp 1920w" sizes="(min-width: 900px) 45vw, 1px" width="1920" height="1072" alt="" loading="lazy" decoding="async"></div><div class="svc__frame" data-svc-frame="infraestructura"><img class="" src="assets/img/stock/cableado-naranja-ordenado-1920.webp" srcset="assets/img/stock/cableado-naranja-ordenado-960.webp 960w, assets/img/stock/cableado-naranja-ordenado-1920.webp 1920w" sizes="(min-width: 900px) 45vw, 1px" width="1920" height="1076" alt="" loading="lazy" decoding="async"></div>
+        <p class="svc__counter"><span data-svc-current>01</span> / 05</p>
+      </div>
+      <ol class="svc__list">
+        <li class="svc__item is-active" data-svc-item="iluminacion">
+          <figure class="svc__thumb"><img class="" src="assets/img/stock/hero-pasillo-curvo-luz-rasante-1920.webp" srcset="assets/img/stock/hero-pasillo-curvo-luz-rasante-960.webp 960w, assets/img/stock/hero-pasillo-curvo-luz-rasante-1920.webp 1920w" sizes="(min-width: 900px) 1px, (min-width: 768px) 42vw, 90px" width="1920" height="1280" alt="Pasillo curvo con luz rasante cálida que recorre el muro y el plafón" loading="lazy" decoding="async"></figure>
+          <span class="svc__num">01</span>
+          <h3 class="svc__name"><a href="servicios.html#iluminacion">Proyectos de iluminación</a></h3>
+          <div class="svc__detail">
+            <p>Diseño de iluminación arquitectónica<br class="lb" data-lb="p410"> para<br class="lb" data-lb="t1024-1049"> espacios residenciales,<br class="lb" data-lb="p410"> comerciales y corporativos:<br class="lb" data-lb="t1024-1049"> luz<br class="lb" data-lb="p410"> que acompaña la arquitectura<br class="lb" data-lb="pc1366 tp"> y responde<br class="lb" data-lb="p410 t1024-1049 t1050-1199"> a cómo se habita cada espacio.</p>
+            <span class="link-arrow" aria-hidden="true"><span>Conocer más</span><svg class="icon-arrow" viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></span>
+          </div>
+        </li><li class="svc__item" data-svc-item="arquitectura">
+          <figure class="svc__thumb"><img class="" src="assets/img/stock/residencia-fachada-nocturna-1920.webp" srcset="assets/img/stock/residencia-fachada-nocturna-960.webp 960w, assets/img/stock/residencia-fachada-nocturna-1920.webp 1920w" sizes="(min-width: 900px) 1px, (min-width: 768px) 42vw, 90px" width="1920" height="1080" alt="Residencia de un nivel con la fachada iluminada de noche, entre palmeras" loading="lazy" decoding="async"></figure>
+          <span class="svc__num">02</span>
+          <h3 class="svc__name"><a href="servicios.html#arquitectura">Arquitectura y construcción</a></h3>
+          <div class="svc__detail">
+            <p>Desarrollo de proyectos arquitectónicos<br class="lb" data-lb="tp t1032-1049 t1050-1199 th1200"> y ejecución de obra con control de tiempo, calidad<br class="lb" data-lb="tp t1032-1049 t1050-1199 th1200"> y costo, del anteproyecto a la entrega.</p>
+            <span class="link-arrow" aria-hidden="true"><span>Conocer más</span><svg class="icon-arrow" viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></span>
+          </div>
+        </li><li class="svc__item" data-svc-item="suministro">
+          <figure class="svc__thumb"><img class="" src="assets/img/stock/luminarias-colgantes-detalle-1920.webp" srcset="assets/img/stock/luminarias-colgantes-detalle-960.webp 960w, assets/img/stock/luminarias-colgantes-detalle-1920.webp 1920w" sizes="(min-width: 900px) 1px, (min-width: 768px) 42vw, 90px" width="1920" height="1280" alt="Luminarias colgantes de aluminio encendidas sobre un fondo oscuro" loading="lazy" decoding="async"></figure>
+          <span class="svc__num">03</span>
+          <h3 class="svc__name"><a href="servicios.html#suministro">Suministro de equipos y soluciones</a></h3>
+          <div class="svc__detail">
+            <p>Luminarias, audio, sistemas de control<br class="lb" data-lb="p384"> y soluciones tecnológicas:<br class="lb" data-lb="p384"> seleccionamos, suministramos<br class="lb" data-lb="t925-1199 p365"> e integramos cada equipo<br class="lb" data-lb="p384"> dentro del proyecto.</p>
+            <span class="link-arrow" aria-hidden="true"><span>Conocer más</span><svg class="icon-arrow" viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></span>
+          </div>
+        </li><li class="svc__item" data-svc-item="automatizacion">
+          <figure class="svc__thumb"><img class="" src="assets/img/stock/panel-regulador-sala-es-1920.webp" srcset="assets/img/stock/panel-regulador-sala-es-960.webp 960w, assets/img/stock/panel-regulador-sala-es-1920.webp 1920w" sizes="(min-width: 900px) 1px, (min-width: 768px) 42vw, 90px" width="1920" height="1072" alt="Mano ajustando la intensidad de la luz de una sala en un panel de control táctil" loading="lazy" decoding="async"></figure>
+          <span class="svc__num">04</span>
+          <h3 class="svc__name"><a href="servicios.html#automatizacion">Automatización y control de iluminación</a></h3>
+          <div class="svc__detail">
+            <p>Sistemas que permiten programar escenas, regular intensidades<br class="lb" data-lb="pc1280 tp ph375"> y automatizar la iluminación de cada espacio desde un solo punto.</p>
+            <span class="link-arrow" aria-hidden="true"><span>Conocer más</span><svg class="icon-arrow" viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></span>
+          </div>
+        </li><li class="svc__item" data-svc-item="infraestructura">
+          <figure class="svc__thumb"><img class="" src="assets/img/stock/cableado-naranja-ordenado-1920.webp" srcset="assets/img/stock/cableado-naranja-ordenado-960.webp 960w, assets/img/stock/cableado-naranja-ordenado-1920.webp 1920w" sizes="(min-width: 900px) 1px, (min-width: 768px) 42vw, 90px" width="1920" height="1076" alt="Cables de red naranjas agrupados y ordenados en racks de comunicaciones" loading="lazy" decoding="async"></figure>
+          <span class="svc__num">05</span>
+          <h3 class="svc__name"><a href="servicios.html#infraestructura">Infraestructura tecnológica y seguridad</a></h3>
+          <div class="svc__detail">
+            <p>Redes WiFi, cableado estructurado y<br class="lb" data-lb="p374"> CCTV planeados desde<br class="lb" data-lb="pc1280 tp"> el proyecto<br class="lb" data-lb="p360-369 p374"> para que la tecnología<br class="lb" data-lb="t1080-1199"> funcione<br class="lb" data-lb="p374"> sin interrumpir<br class="lb" data-lb="pc1280 tp"> la arquitectura.</p>
+            <span class="link-arrow" aria-hidden="true"><span>Conocer más</span><svg class="icon-arrow" viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></span>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="featured section section--dark" aria-labelledby="featured-title">
+  <div class="container">
+    <header class="featured__head">
+      <div>
+        <p class="eyebrow"><span class="eyebrow__num"><span class="num-pc">03</span><span class="num-ph">02</span></span>Portafolio</p>
+        <h2 class="h2" id="featured-title" data-split>Proyectos seleccionados</h2>
+      </div>
+      <div class="featured__aside" data-reveal="fade">
+        <p>Una muestra de cómo integramos diseño,<br class="lb" data-lb="ph375"> luz, obra y tecnología. <span class="demo-tag">Proyectos de ejemplo con imágenes de stock</span></p>
+        <a class="link-arrow" href="proyectos.html" data-light><span>Ver todos los proyectos</span><svg class="icon-arrow" viewBox="0 0 24 12" aria-hidden="true" focusable="false"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a>
+      </div>
+    </header>
+    <div class="featured__grid">
+      <article class="feat feat--1" data-reveal="up">
+        <a href="proyectos/residencia-de-luz-calida.html" class="feat__link">
+          <div class="feat__media"><img class="" src="assets/img/stock/residencia-moderna-crepusculo-1920.webp" srcset="assets/img/stock/residencia-moderna-crepusculo-960.webp 960w, assets/img/stock/residencia-moderna-crepusculo-1920.webp 1920w" sizes="(min-width: 900px) 58vw, 100vw" width="1920" height="1494" alt="Residencia contemporánea de dos niveles iluminada al anochecer, con ventanales y voladizo de concreto" loading="lazy" decoding="async"></div>
+          <div class="feat__caption">
+            <span class="feat__num">01</span>
+            <h3 class="feat__name">Residencia de&nbsp;luz cálida</h3>
+            <p class="feat__meta">Iluminación · Arquitectura y construcción</p>
+            <span class="feat__more">Ver proyecto</span>
+          </div>
+        </a>
+      </article><article class="feat feat--2" data-reveal="up-late">
+        <a href="proyectos/lobby-corporativo.html" class="feat__link">
+          <div class="feat__media"><img class="" src="assets/img/stock/oficinas-corporativas-recepcion-1920.webp" srcset="assets/img/stock/oficinas-corporativas-recepcion-960.webp 960w, assets/img/stock/oficinas-corporativas-recepcion-1920.webp 1920w" sizes="(min-width: 900px) 34vw, 100vw" width="1920" height="1078" alt="Recepción corporativa con plafón de madera, mobiliario curvo y canceles de vidrio" loading="lazy" decoding="async"></div>
+          <div class="feat__caption">
+            <span class="feat__num">02</span>
+            <h3 class="feat__name">Lobby corporativo</h3>
+            <p class="feat__meta">Iluminación · Suministro de equipos y soluciones · Infraestructura tecnológica</p>
+            <span class="feat__more">Ver proyecto</span>
+          </div>
+        </a>
+      </article><article class="feat feat--3" data-reveal="up">
+        <a href="proyectos/restaurante-de-luz-baja.html" class="feat__link">
+          <div class="feat__media"><img class="" src="assets/img/stock/restaurante-iluminacion-ambiental-1920.webp" srcset="assets/img/stock/restaurante-iluminacion-ambiental-960.webp 960w, assets/img/stock/restaurante-iluminacion-ambiental-1920.webp 1920w" sizes="(min-width: 900px) 34vw, 100vw" width="1920" height="1280" alt="Salón de restaurante en penumbra con luminarias colgantes sobre cada mesa" loading="lazy" decoding="async"></div>
+          <div class="feat__caption">
+            <span class="feat__num">03</span>
+            <h3 class="feat__name">Restaurante de&nbsp;luz baja</h3>
+            <p class="feat__meta">Iluminación · Suministro de equipos y soluciones</p>
+            <span class="feat__more">Ver proyecto</span>
+          </div>
+        </a>
+      </article><article class="feat feat--4" data-reveal="up-late">
+        <a href="proyectos/pabellon-comercial.html" class="feat__link">
+          <div class="feat__media"><img class="" src="assets/img/stock/fachada-comercial-iluminacion-nocturna-1920.webp" srcset="assets/img/stock/fachada-comercial-iluminacion-nocturna-960.webp 960w, assets/img/stock/fachada-comercial-iluminacion-nocturna-1920.webp 1920w" sizes="(min-width: 900px) 58vw, 100vw" width="1920" height="1282" alt="Volumen comercial de fachada reticular iluminada desde el interior al anochecer" loading="lazy" decoding="async"></div>
+          <div class="feat__caption">
+            <span class="feat__num">04</span>
+            <h3 class="feat__name">Pabellón comercial</h3>
+            <p class="feat__meta">Arquitectura y construcción · Iluminación</p>
+            <span class="feat__more">Ver proyecto</span>
+          </div>
+        </a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="why section" aria-labelledby="why-title">
+  <div class="container">
+    <header class="why__head">
+      <p class="eyebrow"><span class="eyebrow__num">04</span>Lo que nos distingue</p>
+      <h2 class="visually-hidden" id="why-title">Lo que nos distingue</h2>
+      <p class="formula" aria-label="Eficiencia = Tiempo + Calidad + Costo" data-formula>
+        <span class="formula__term">Eficiencia</span><span class="formula__op">=</span><span class="formula__term">Tiempo</span><span class="formula__op">+</span><span class="formula__break" aria-hidden="true"></span><span class="formula__term">Calidad</span><span class="formula__op">+</span><span class="formula__term">Costo</span>
+      </p>
+      <p class="why__intro" data-reveal="fade">Es la forma en que entendemos<br class="lb" data-lb="ph tp t900-1199 th1200"> cada proyecto: ninguna variable<br class="lb" data-lb="ph tp t900-1199 th1200"> se sacrifica por&nbsp;otra.</p>
+    </header>
+    <ol class="values">
+      <li class="values__item" data-reveal="up" style="--d:0ms"><span class="values__num">01</span><h3>Experiencia</h3><p>Más de diez años desarrollando<br class="lb" data-lb="tp t900-1199"> proyectos<br class="lb" data-lb="pc1200"> para clientes privados<br class="lb" data-lb="t1024-1049"> y para<br class="lb" data-lb="tp t900-1023 t1100-1199"> los gobiernos federal,<br class="lb" data-lb="t1024-1049"> estatal y municipal.</p></li><li class="values__item" data-reveal="up" style="--d:90ms"><span class="values__num">02</span><h3>Equipo profesional, certificado</h3><p>Personal capacitado en cada disciplina:<br class="lb" data-lb="tp t900-1023 t1030-1199"> proyecto, obra, iluminación<br class="lb" data-lb="tp t900-1023 t1030-1199"> e integración de sistemas.</p></li><li class="values__item" data-reveal="up" style="--d:180ms"><span class="values__num">03</span><h3>Alto estándar en acabados</h3><p>Atendemos el detalle constructivo porque<br class="lb" data-lb="p362-639 tp t900-1023 t1120-1199"> es ahí donde se nota la calidad<br class="lb" data-lb="p362-639 tp t900-1023 t1120-1199"> de un espacio terminado.</p></li><li class="values__item" data-reveal="up" style="--d:0ms"><span class="values__num">04</span><h3>Soluciones integrales</h3><p>Diseño, suministro, construcción<br class="lb" data-lb="p335-639 tp t900-1199"> e integración tecnológica coordinados<br class="lb" data-lb="p335-639 tp t900-1199"> desde el inicio.</p></li><li class="values__item" data-reveal="up" style="--d:90ms"><span class="values__num">05</span><h3>Sustentable y responsable</h3><p>Elegimos soluciones eficientes<br class="lb" data-lb="t1024-1049"> y duraderas,<br class="lb" data-lb="pc1200 tp p378-639"> y cuidamos el uso<br class="lb" data-lb="t1024-1049"> de recursos<br class="lb" data-lb="p370-377 p640"> en cada obra.</p></li><li class="values__item" data-reveal="up" style="--d:180ms"><span class="values__num">06</span><h3>Eficiencia medible</h3><p>Planeamos para cumplir tiempos,<br class="lb" data-lb="t1024-1049"> mantener<br class="lb" data-lb="p373-639"> la calidad y controlar<br class="lb" data-lb="t1024-1049"> el costo del proyecto.</p></li>
+    </ol>
+    <div class="why__cta"><a class="btn btn--dark" href="contacto.html#formulario"><span class="btn__label">Solicitar cotización</span><svg class="icon-arrow" viewBox="0 0 24 12" aria-hidden="true" focusable="false"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a></div>
+  </div>
+</section>
+
+<section class="team section section--warm" aria-labelledby="team-title">
+  <div class="container team__layout">
+    <figure class="team__media" data-reveal="clip">
+      <div class="media" data-parallax="0.05"><img class="" src="assets/img/stock/plano-corte-arquitectonico-lapiz-1920.webp" srcset="assets/img/stock/plano-corte-arquitectonico-lapiz-960.webp 960w, assets/img/stock/plano-corte-arquitectonico-lapiz-1920.webp 1920w" sizes="(min-width: 900px) 62vw, 100vw" width="1920" height="1275" alt="Mano trazando con lápiz un corte arquitectónico, junto a un compás y una goma" loading="lazy" decoding="async"></div>
+    </figure>
+    <div class="team__card" data-reveal="up">
+      <p class="eyebrow"><span class="eyebrow__num">05</span>Equipo</p>
+      <h2 class="h3" id="team-title">Un equipo multidisciplinario,<br> de la mesa de diseño<br class="br-phone"> a la obra.</h2>
+      <p>Detrás de cada proyecto trabajan<br class="lb" data-lb="p375"> especialistas<br class="lb" data-lb="t1024-1049"> en arquitectura,<br class="lb" data-lb="pc1508 tp p375"> iluminación, construcción<br class="lb" data-lb="t1024-1199 p375"> e integración tecnológica.<br class="lb" data-lb="p375 pc1366-1507"> Coordinamos<br class="lb" data-lb="pc1508 tp"> a todas<br class="lb" data-lb="t1024-1199"> las disciplinas<br class="lb" data-lb="p375"> para que cada decisión<br class="lb" data-lb="pc1366-1507"> se revise<br class="lb" data-lb="p375 t1024-1049"> desde el diseño,<br class="lb" data-lb="pc1200-1365 pc1508 tp t960-1023 t1050-1119"> la técnica<br class="lb" data-lb="p375"> y la ejecución.</p>
+      <ul class="team__list">
+        <li>Proyecto arquitectónico</li>
+        <li>Diseño de iluminación</li>
+        <li>Dirección y&nbsp;ejecución de obra</li>
+        <li>Integración de sistemas</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="people section section--white" aria-labelledby="people-title">
+  <div class="container">
+    <header class="section-head section-head--row">
+      <div>
+        <p class="eyebrow"><span class="eyebrow__num">06</span>Especialistas</p>
+        <h2 class="h2" id="people-title" data-split>Especialistas en cada<br>etapa del proyecto.</h2>
+      </div>
+      <p class="section-head__text" data-reveal="fade"><span class="people__text">Arquitectos, diseñadores de iluminación, ingenieros y técnicos certificados que siguen tu proyecto de principio a&nbsp;fin.</span> <span class="demo-tag">Nombres y fotografías de ejemplo</span></p>
+    </header>
+    <ul class="people__grid">
+      <li class="member" data-reveal="up" style="--d:0ms">
+        <div class="member__photo" aria-hidden="true"><span class="member__initials">NA</span></div>
+        <p class="member__role">Dirección general</p>
+        <h3 class="member__name">Nombre Apellido</h3>
+        <p class="member__bio">Coordina cada proyecto y es el punto de contacto con el cliente.</p>
+      </li><li class="member" data-reveal="up" style="--d:90ms">
+        <div class="member__photo" aria-hidden="true"><span class="member__initials">NA</span></div>
+        <p class="member__role">Diseño de iluminación</p>
+        <h3 class="member__name">Nombre Apellido</h3>
+        <p class="member__bio">Cálculo lumínico, especificación de luminarias y escenas.</p>
+      </li><li class="member" data-reveal="up" style="--d:180ms">
+        <div class="member__photo" aria-hidden="true"><span class="member__initials">NA</span></div>
+        <p class="member__role">Arquitectura y obra</p>
+        <h3 class="member__name">Nombre Apellido</h3>
+        <p class="member__bio">Proyecto arquitectónico, residencia de obra y control de calidad.</p>
+      </li><li class="member" data-reveal="up" style="--d:270ms">
+        <div class="member__photo" aria-hidden="true"><span class="member__initials">NA</span></div>
+        <p class="member__role">Ingeniería y sistemas</p>
+        <h3 class="member__name">Nombre Apellido</h3>
+        <p class="member__bio">Control de iluminación, audio, redes WiFi y CCTV.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="record section section--warm" aria-labelledby="record-title">
+  <div class="container record__layout">
+    <div class="record__head">
+      <p class="eyebrow"><span class="eyebrow__num"><span class="num-pc">07</span><span class="num-ph">06</span></span>Trayectoria</p>
+      <h2 class="h2" id="record-title" data-split>Proyectos<br class="lb" data-lb="p360 tp tl pc1200"> en ocho entidades<br class="lb" data-lb="p360 tp tl pc1200"> del país.</h2>
+    </div>
+    <dl class="record__stats">
+      <div data-reveal="up"><dt>Años de experiencia</dt><dd><span data-count="10">10</span><sup>+</sup></dd></div>
+      <div data-reveal="up" style="--d:100ms"><dt>Órdenes de gobierno atendidos</dt><dd><span data-count="3">3</span></dd><p>Federal, estatal y municipal, además<br> de clientes privados.</p></div>
+      <div data-reveal="up" style="--d:200ms"><dt>Entidades con proyectos</dt><dd><span data-count="8">8</span></dd></div>
+    </dl>
+    <ul class="record__states" aria-label="Entidades con proyectos">
+      <li data-reveal="fade" style="--d:0ms">Ciudad de México</li><li data-reveal="fade" style="--d:60ms">Puebla</li><li data-reveal="fade" style="--d:120ms">Querétaro</li><li data-reveal="fade" style="--d:180ms">Estado de México</li><li data-reveal="fade" style="--d:240ms">Oaxaca</li><li data-reveal="fade" style="--d:300ms">Morelos</li><li data-reveal="fade" style="--d:360ms">Guerrero</li><li data-reveal="fade" style="--d:420ms">Baja California</li>
+    </ul>
+  </div>
+</section>
+
+
+<section class="catalog-teaser-wrap section--warm" aria-labelledby="catalog-teaser-title">
+  <div class="container">
+    <a class="catalog-teaser" href="servicios.html#catalogos" data-reveal="up">
+      <div class="catalog-teaser__stack" aria-hidden="true">
+        <img class="" src="assets/img/stock/Flamingo_IG_7_0a130205ee-1920.webp" srcset="assets/img/stock/Flamingo_IG_7_0a130205ee-960.webp 960w, assets/img/stock/Flamingo_IG_7_0a130205ee-1920.webp 1920w" sizes="96px" width="1920" height="2688" alt="" loading="lazy" decoding="async"><img class="" src="assets/img/stock/panel-regulador-sala-es-1920.webp" srcset="assets/img/stock/panel-regulador-sala-es-960.webp 960w, assets/img/stock/panel-regulador-sala-es-1920.webp 1920w" sizes="96px" width="1920" height="1072" alt="" loading="lazy" decoding="async"><img class="" src="assets/img/stock/luminaria-colgante-ambar-1920.webp" srcset="assets/img/stock/luminaria-colgante-ambar-960.webp 960w, assets/img/stock/luminaria-colgante-ambar-1920.webp 1920w" sizes="96px" width="1920" height="1280" alt="" loading="lazy" decoding="async">
+      </div>
+      <div class="catalog-teaser__text">
+        <h2 class="h3" id="catalog-teaser-title">Catálogos de producto</h2>
+        <p>Consulta los catálogos de las marcas de iluminación y control<br class="lb" data-lb="p582"> que suministramos e instalamos:<br class="lb" data-lb="p582"> iGuzzini, Flos, Delta Light, Lutron,<br class="lb" data-lb="p582"> Crestron y más.</p>
+      </div>
+      <span class="link-arrow"><span>Ver catálogos</span><svg class="icon-arrow" viewBox="0 0 24 12" aria-hidden="true" focusable="false"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></span>
+    </a>
+  </div>
+</section>
+<section class="cta-band cta-band--tint" aria-labelledby="cta-title">
+  <div class="cta-band__media" data-parallax="0.08"><img class="" src="assets/img/stock/colgantes-alambre-calidos-1920.webp" srcset="assets/img/stock/colgantes-alambre-calidos-960.webp 960w, assets/img/stock/colgantes-alambre-calidos-1920.webp 1920w" sizes="100vw" width="1920" height="1282" alt="Lámparas colgantes de alambre metálico con focos encendidos de luz cálida" loading="lazy" decoding="async"></div>
+  <div class="cta-light" data-cta-light>
+    <button class="cta-light__btn" type="button" aria-expanded="false" aria-controls="cta-light-panel" data-cta-light-btn><span class="cta-light__dot" aria-hidden="true"></span><span>Regula la luz</span></button>
+    <div class="cta-light__panel" id="cta-light-panel" hidden>
+      <input class="dimmer__range" type="range" min="0" max="100" step="1" value="35" autocomplete="off" aria-label="Luz de la fotografía" data-dimmer-range>
+      <span class="cta-light__value" aria-hidden="true"><span data-dimmer-name></span><span data-dimmer-value></span></span>
+    </div>
+  </div>
+  <div class="cta-band__inner container">
+    <h2 class="cta-band__title" id="cta-title" data-split>Cada gran espacio<br> empieza con<br> <span class="hl">una conversación.</span></h2>
+    <div class="cta-band__aside" data-reveal="fade">
+      <p>Cuéntanos qué tienes en mente. Revisamos<br class="lb" data-lb="p390"> tu proyecto<br class="lb" data-lb="pc1484 tp p360-389 t900-1179"> y te proponemos el alcance<br class="lb" data-lb="p390"> adecuado, desde el diseño<br class="lb" data-lb="pc1484 tp"> hasta la ejecución.</p>
+      <div class="btn-row">
+        <a class="btn btn--light" href="contacto.html#formulario"><span class="btn__label">Solicitar cotización</span><svg class="icon-arrow" viewBox="0 0 24 12" aria-hidden="true" focusable="false"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a>
+        <a class="link-arrow link-arrow--light" href="tel:+525534046573"><span>+52 55 3404 6573</span><svg class="icon-arrow" viewBox="0 0 24 12" aria-hidden="true" focusable="false"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__top">
+      <p class="site-footer__statement">Diseñamos, integramos<br>y construimos espacios<br><span>con luz propia.</span></p>
+      <div class="site-footer__cta">
+        <p>¿Tienes un proyecto en puerta? Cuéntanos qué necesitas.</p>
+        <a class="btn btn--light" href="contacto.html#formulario"><span class="btn__label">Iniciar un proyecto</span><svg class="icon-arrow" viewBox="0 0 24 12" aria-hidden="true" focusable="false"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a>
+      </div>
+    </div>
+    <div class="site-footer__grid">
+      <div class="site-footer__brand">
+        <img src="assets/logo/logotipo-masm-blanco.svg" width="1510" height="370" alt="MASM" loading="lazy">
+        <p>Arquitectura, iluminación, construcción<br> e integración tecnológica en Ciudad de México.</p>
+      </div>
+      <nav class="site-footer__col" aria-label="Sitio">
+        <h2 class="site-footer__h">Sitio</h2>
+        <ul><li><a href="index.html">Inicio</a></li><li><a href="servicios.html">Servicios</a></li><li><a href="proyectos.html">Proyectos</a></li><li><a href="contacto.html">Contacto</a></li></ul>
+      </nav>
+      <nav class="site-footer__col" aria-label="Servicios">
+        <h2 class="site-footer__h">Servicios</h2>
+        <ul><li><a href="servicios.html#iluminacion">Proyectos de&nbsp;iluminación</a></li><li><a href="servicios.html#arquitectura">Arquitectura<br class="lb" data-lb="ph"> y construcción</a></li><li><a href="servicios.html#suministro">Suministro<br class="lb" data-lb="p0-389"> de equipos<br class="lb" data-lb="ph"> y soluciones</a></li><li><a href="servicios.html#automatizacion">Automatización<br class="lb" data-lb="ph"> y control<br class="lb" data-lb="p0-389"> de iluminación</a></li><li><a href="servicios.html#infraestructura">Infraestructura tecnológica<br class="lb" data-lb="ph"> y seguridad</a></li></ul>
+      </nav>
+      <div class="site-footer__col">
+        <h2 class="site-footer__h">Contacto</h2>
+        <ul>
+          <li><a href="mailto:liliana@masm.me">liliana@masm.me</a></li>
+          <li><a href="tel:+525534046573">+52 55 3404 6573</a></li>
+          <li><address>Yucatán 37, Tizapán&nbsp;San&nbsp;Ángel,<br>Álvaro Obregón, 01090,<br>Ciudad de México</address></li>
+          <li class="muted">Horario de atención:<br>Lunes&nbsp;a&nbsp;viernes<br>9:00&nbsp;a&nbsp;18:00&nbsp;h</li>
+        </ul>
+      </div>
+    </div>
+    <div class="site-footer__bottom">
+      <p>© 2026 MASM. Todos los derechos reservados.</p>
+      <p><a href="aviso-de-privacidad.html">Aviso de privacidad</a></p>
+    </div>
+  </div>
+</footer>
+<div class="wa-chat" data-wa data-wa-number="525534046573">
+  <div class="wa-chat__panel" id="wa-panel" role="dialog" aria-modal="false" aria-labelledby="wa-title" hidden data-wa-panel>
+    <div class="wa-chat__head">
+      <p class="wa-chat__script">Platiquemos de tu proyecto</p>
+      <h2 class="wa-chat__title" id="wa-title">Escríbenos por WhatsApp</h2>
+      <p class="wa-chat__sub">Elige el motivo y te abrimos la conversación<br class="lb" data-lb="w364"> con el mensaje listo.</p>
+      <div class="wa-chat__team">
+        <span class="wa-chat__avatar"><img src="assets/logo/logotipo-masm-blanco.svg" width="1510" height="370" alt="" loading="lazy"></span>
+        <p>Te responde el equipo de MASM</p>
+      </div>
+      <button type="button" class="wa-chat__close" data-wa-close aria-label="Cerrar"><span></span><span></span></button>
+    </div>
+    <form class="wa-chat__form" data-wa-form>
+      <fieldset class="wa-chat__options">
+        <legend class="visually-hidden">Motivo del mensaje</legend>
+        <label class="wa-opt">
+          <input type="radio" name="wa-motivo" value="cotizacion" data-text="Hola, me interesa solicitar una cotización para un proyecto." checked>
+          <span class="wa-opt__num">01</span>
+          <span class="wa-opt__body"><span class="wa-opt__label">Solicitar cotización</span><span class="wa-opt__hint">Para un proyecto nuevo o en curso</span></span>
+          <span class="wa-opt__mark" aria-hidden="true"></span>
+        </label><label class="wa-opt">
+          <input type="radio" name="wa-motivo" value="cita" data-text="Hola, me gustaría agendar una cita para platicar sobre un proyecto.">
+          <span class="wa-opt__num">02</span>
+          <span class="wa-opt__body"><span class="wa-opt__label">Agendar una cita</span><span class="wa-opt__hint">Para platicar en persona<br> o por videollamada</span></span>
+          <span class="wa-opt__mark" aria-hidden="true"></span>
+        </label>
+      </fieldset>
+      <button type="submit" class="btn btn--dark wa-chat__send"><span>Continuar en WhatsApp</span><svg class="icon-arrow" viewBox="0 0 24 12" aria-hidden="true" focusable="false"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button>
+      <p class="wa-chat__note">Se abrirá WhatsApp con tu mensaje;<br> tú decides cuándo enviarlo.</p>
+    </form>
+  </div>
+  <div class="wa-chat__row">
+  <button type="button" class="wa-chat__nudge" data-wa-nudge tabindex="-1" aria-hidden="true">¿Platicamos tu proyecto?</button>
+  <a class="wa-chat__toggle" href="https://wa.me/525534046573?text=Hola%2C%20me%20interesa%20solicitar%20una%20cotizaci%C3%B3n%20para%20un%20proyecto." target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp" aria-controls="wa-panel" aria-expanded="false" data-wa-toggle>
+    <svg class="wa-chat__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M9.1 7.9c.3-.3.8-.2 1 .1l.8 1.4c.2.3.1.7-.1.9l-.6.6c.5 1.2 1.5 2.2 2.7 2.7l.6-.6c.2-.2.6-.3.9-.1l1.4.8c.4.2.4.7.1 1l-.6.6c-.6.6-1.5.8-2.3.4a8.4 8.4 0 0 1-4.3-4.3c-.4-.8-.2-1.7.4-2.3z" fill="currentColor"/></svg>
+    <span class="wa-chat__close-icon" aria-hidden="true"><span></span><span></span></span>
+  </a>
+  </div>
+</div>
+<script src="assets/js/main.js?v=a8dafd2d" defer></script>
+<script src="assets/js/whatsapp.js?v=d1d4a23f" defer></script>
+<script src="assets/js/home.js?v=5816f681" defer></script>
+</body>
+</html>

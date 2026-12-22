@@ -1,0 +1,9 @@
+/* Aviso de privacidad y página 404 */
+.legal { padding-top: 0; }
+.legal__body { max-width: 48rem; display: grid; gap: 1rem; }
+.legal__body h2 { font-size: 1.35rem; font-weight: var(--w-roman); letter-spacing: -0.01em; margin-top: 1.75rem; }
+.legal__body p { color: var(--ink-soft); }
+.legal__body a { text-decoration: underline; text-underline-offset: 0.2em; }
+.page-hero--404 { min-height: 80vh; display: grid; align-content: center; }
+.page-hero--404 .container { display: grid; gap: 2.5rem; }
+.page-hero--404 .page-hero__title { max-width: 18ch; }

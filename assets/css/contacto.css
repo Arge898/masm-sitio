@@ -1,0 +1,113 @@
+/* ==========================================================================
+   Contacto
+   ========================================================================== */
+
+/* «Hablemos de» / «tu próximo proyecto.»: el salto es fijo en PC y tablet; en celular el título fluye
+   («Hablemos de tu / próximo proyecto.») para que «tu» nunca quede solo */
+.page-hero--contact .page-hero__title { max-width: none; }
+/* PC: «Cada espacio tiene necesidades diferentes.» necesita unos píxeles más que la columna en 1536 px */
+@media (min-width: 1536px) { .page-hero--contact .page-hero__aside .lead { margin-right: -0.5rem; } }
+@media (max-width: 599px) { .page-hero--contact .page-hero__title br { display: none; } }
+.quick-contact { display: grid; gap: 1rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+.quick-contact a { display: grid; gap: 0.3rem; font-size: clamp(1.1rem, 1.5vw, 1.3rem); font-weight: var(--w-light); transition: color 0.3s ease; }
+.quick-contact a:hover { color: var(--ink-soft); }
+
+.contact__layout { display: grid; gap: 3rem; }
+.contact__form-wrap { background: var(--ivory); padding: clamp(1.5rem, 4.5vw, 4.5rem); margin-inline: calc(-1 * var(--pad) + 0.75rem); }
+.contact__intro { color: var(--ink-soft); margin: 1rem 0 2.5rem; font-size: var(--fs-small); max-width: 45rem; } /* cabe «…Entre más detalles compartas, más precisa será» en un renglón */
+@media (min-width: 640px) { .contact__form-wrap { margin-inline: 0; } }
+@media (min-width: 1024px) {
+  .contact__layout { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: start; }
+  .contact__form-wrap { grid-column: 1 / span 8; }
+  .contact__info { grid-column: 10 / -1; position: sticky; top: calc(var(--header-h) + 2rem); }
+}
+
+/* Campos ------------------------------------------------------------------ */
+.form__grid { display: grid; gap: 1.9rem var(--gap); }
+@media (min-width: 700px) {
+  .form__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .field--full { grid-column: 1 / -1; }
+}
+.field { display: grid; gap: 0.45rem; align-content: start; }
+.field > label, .field__label { font-size: var(--fs-micro); font-weight: var(--w-medium); letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink); }
+.field__opt { text-transform: none; letter-spacing: 0.02em; font-weight: var(--w-book); color: var(--ink-soft); }
+.field input[type='text'], .field input[type='email'], .field input[type='tel'], .field select, .field textarea {
+  width: 100%; min-height: 3rem; padding: 0.7rem 0; border: 0; border-bottom: 1px solid var(--stone); border-radius: 0;
+  background: transparent; font-size: 1.05rem; font-weight: var(--w-book); color: var(--ink);
+  transition: border-color 0.3s ease, box-shadow 0.4s var(--ease);
+  -webkit-appearance: none; appearance: none;
+}
+.field textarea { resize: vertical; min-height: 8rem; line-height: 1.6; }
+.field input:hover, .field select:hover, .field textarea:hover { border-color: var(--ink-soft); }
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--charcoal); box-shadow: 0 1px 0 0 var(--charcoal); }
+.field__hint { font-size: 0.8rem; color: var(--ink-soft); }
+.field__error { font-size: 0.82rem; color: #9a3b2c; min-height: 0; }
+.field__error:empty { display: none; }
+.field.is-invalid input, .field.is-invalid select, .field.is-invalid textarea { border-color: #9a3b2c; }
+.field.is-valid input:not([type='checkbox']), .field.is-valid select, .field.is-valid textarea { border-color: var(--stone); }
+
+.select { position: relative; }
+.select::after { content: ''; position: absolute; right: 0.25rem; top: 50%; width: 0.5rem; height: 0.5rem; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: translateY(-70%) rotate(45deg); pointer-events: none; }
+.select select { padding-right: 2rem; cursor: pointer; }
+
+/* Adjuntos */
+.drop { position: relative; }
+.drop__input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.drop__zone { display: grid; gap: 0.5rem; justify-items: center; text-align: center; padding: 2rem 1.25rem; border: 1px dashed var(--stone); background: var(--ivory); cursor: pointer; transition: border-color 0.3s ease, background-color 0.3s ease; }
+.drop__zone:hover, .drop.is-over .drop__zone { border-color: var(--charcoal); background: var(--warm); }
+.drop__input:focus-visible + .drop__zone { outline: 1px solid var(--charcoal); outline-offset: 3px; }
+.drop__cta { font-size: 1rem; }
+.drop__cta u { text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
+.drop__hint { font-size: 0.8rem; color: var(--ink-soft); max-width: 34rem; }
+.drop__list { display: grid; gap: 0.4rem; margin-top: 0.75rem; }
+.drop__list li { display: flex; align-items: center; gap: 1rem; justify-content: space-between; padding: 0.6rem 0.9rem; background: var(--ivory); font-size: 0.88rem; }
+.drop__list .size { color: var(--ink-soft); margin-left: auto; white-space: nowrap; }
+.drop__list .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.drop__list button { min-width: 44px; min-height: 36px; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 0.25em; }
+
+/* Casilla */
+.field--check { grid-template-columns: auto 1fr; align-items: start; column-gap: 0.9rem; }
+.field--check input { -webkit-appearance: none; appearance: none; width: 1.25rem; height: 1.25rem; margin: 0.2rem 0 0; border: 1px solid var(--ink-soft); background: var(--ivory); display: grid; place-items: center; cursor: pointer; }
+.field--check input::after { content: ''; width: 0.35rem; height: 0.65rem; border-right: 1.5px solid var(--ivory); border-bottom: 1.5px solid var(--ivory); transform: translateY(-1px) rotate(45deg) scale(0); transition: transform 0.25s var(--ease); }
+.field--check input:checked { background: var(--charcoal); border-color: var(--charcoal); }
+.field--check input:checked::after { transform: translateY(-1px) rotate(45deg) scale(1); }
+.field--check input:focus-visible { outline: 1px solid var(--charcoal); outline-offset: 3px; }
+.field--check label { font-size: 0.92rem; text-transform: none; letter-spacing: 0; font-weight: var(--w-book); cursor: pointer; }
+.field--check label a { text-decoration: underline; text-underline-offset: 0.2em; }
+.field--check .field__error { grid-column: 2; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+.form__foot { display: grid; gap: 1.5rem; justify-items: start; margin-top: 2.75rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+.form__foot .btn[disabled] { opacity: 0.6; cursor: progress; }
+.form__status { font-size: 0.95rem; max-width: 40rem; }
+.form__status:empty { display: none; }
+.form__status.is-error { color: #9a3b2c; }
+.form__status.is-info, .form__status.is-success { padding: 1.25rem 1.4rem; background: var(--warm); border-left: 2px solid var(--charcoal); }
+.form__status .btn-row { margin-top: 1rem; }
+.form__status a:not(.btn) { text-decoration: underline; text-underline-offset: 0.2em; }
+
+/* Información ------------------------------------------------------------- */
+.contact__info { display: grid; gap: 2rem; }
+.contact__fig { aspect-ratio: 4 / 3; overflow: hidden; }
+.info-list { display: grid; }
+.info-list > div { display: grid; gap: 0.4rem; padding-block: 1.1rem; border-top: 1px solid var(--line); }
+.info-list > div:last-child { border-bottom: 1px solid var(--line); }
+.info-list dt { font-size: var(--fs-micro); font-weight: var(--w-medium); letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-soft); }
+.info-list dd { display: grid; gap: 0.75rem; justify-items: start; line-height: 1.55; }
+.info-list dd > a:not(.link-arrow) { transition: color 0.3s ease; }
+.info-list dd > a:not(.link-arrow):hover { color: var(--ink-soft); }
+@media (min-width: 640px) and (max-width: 1023px) {
+  .contact__info { grid-template-columns: 1fr 1fr; align-items: start; }
+}
+/* iPad Pro 13 vertical: «en mente y nuestro equipo te ayudará» necesita unos px más para caber en un renglón */
+@media (min-width: 1024px) and (max-width: 1049.98px) { .page-hero--contact .page-hero__aside .lead { margin-right: -11px; } }
+/* Celular: a 390 px «Cada espacio tiene necesidades diferentes.» necesita 1 px más */
+@media (max-width: 767.98px) { .page-hero--contact .page-hero__aside .lead { margin-right: -2px; } }
+
+/* Correcciones PC, tablet y celular (2026-12-21) */
+/* PC y tablet horizontal: foto más alta junto al formulario. Aquí no sale el globo de WhatsApp, que tapaba la foto */
+@media (min-width: 1024px) { .contact__fig { aspect-ratio: 4 / 5; } }
+.page-contact .wa-chat__nudge { display: none; }
+/* Casilla: se puede tocar un área de 44 px */
+.field--check input { position: relative; }
+.field--check input::before { content: ''; position: absolute; inset: -12px; }
