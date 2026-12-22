@@ -26,3 +26,6 @@ RedirectMatch 404 ^/build\.mjs$
   ExpiresByType image/jpeg "access plus 6 months"
   ExpiresByType font/woff2 "access plus 1 year"
 </IfModule>
+
+# No mostrar los archivos internos de Git
+RedirectMatch 404 "/\.git"
