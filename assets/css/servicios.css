@@ -308,7 +308,7 @@
 /* 04: «Automatización» cabe en su columna sin salirse del margen */
 @media (min-width: 900px) { .service--auto .service__title { font-size: calc(var(--fs-h2) * 0.93); } }
 /* 05: el botón mide lo mismo que en los demás servicios */
-.infra__items > .btn-row { display: flex; padding-top: 0; border-top: 0; }
+.infra__items > .btn-row { display: flex; margin-top: 0; padding-top: 2.5rem; border-top: 1px solid var(--line); } /* línea después de «Infraestructura tecnológica»; botón a 40 px, como en los demás servicios */
 /* Proceso: número, título y texto alineados en los cinco pasos */
 @media (min-width: 1024px) {
   .process__steps { grid-template-rows: repeat(3, auto); row-gap: 0; }
