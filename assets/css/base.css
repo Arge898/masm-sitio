@@ -182,6 +182,8 @@ main:focus { outline: none; }
 [data-parallax] img { transform: translate3d(0, var(--py, 0px), 0) scale(1.12); will-change: transform; }
 
 /* 5. Botones y enlaces ---------------------------------------------------- */
+/* Separación única entre el contenido (o la línea) de arriba y el botón, en todas las secciones y pantallas */
+:root { --btn-top: 2.5rem; }
 .btn-row { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; }
 .btn {
   --btn-bg: transparent; --btn-fg: currentColor; --btn-border: currentColor;
@@ -552,7 +554,7 @@ br.lb { display: none; }
 .cta-band__title { font-size: clamp(1.7rem, 3.35vw, 3.35rem); font-weight: var(--w-light); line-height: 1.2; letter-spacing: -0.022em; max-width: 22ch; } /* mismo tamaño que la frase de «01 El estudio» */
 /* Celular: «¿Qué necesita tu proyecto?» en un renglón. Solo en celulares muy angostos (<375 px) la letra baja un poco para caber */
 @media (max-width: 767.98px) { .cta-band__title--wide { max-width: none; font-size: min(clamp(1.7rem, 3.35vw, 3.35rem), calc((100vw - 55px) / 11.8)); } }
-.cta-band__aside { display: grid; gap: 2rem; margin-top: 3rem; color: var(--stone); max-width: 30rem; }
+.cta-band__aside { display: grid; gap: var(--btn-top); margin-top: 3rem; color: var(--stone); max-width: 30rem; }
 @media (max-width: 767.98px) { .page-home .cta-band__aside p { margin-right: -2px; } } /* a 390 px el último renglón necesita 1 px más */
 @media (min-width: 900px) {
   .cta-band__title { grid-column: 1 / span 8; }

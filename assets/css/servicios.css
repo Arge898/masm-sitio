@@ -38,7 +38,7 @@
 .service__intro { row-gap: 2rem; align-items: end; }
 .service__lead { color: var(--ink-soft); }
 .section--dark .service__lead, .section--dark .lead { color: var(--ink-soft-dark); }
-.service .btn-row { margin-top: 0.5rem; }
+.service .btn-row { margin-top: calc(var(--btn-top) - 2rem); } /* completa el gap de 2rem del contenedor hasta --btn-top */
 .svc-list { display: grid; gap: 0.9rem; align-content: start; }
 .svc-list__title { font-size: var(--fs-micro); font-weight: var(--w-medium); letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-soft); }
 .section--dark .svc-list__title { color: var(--ink-soft-dark); }
@@ -62,6 +62,7 @@
   .service__cols .svc-list:nth-child(2) { grid-column: 8 / -1; }
   .service__cta { grid-column: 1 / -1; }
 }
+@media (min-width: 768px) { .service__cta { margin-top: -1rem; } } /* deja en 2rem el row-gap de 3rem de las listas */
 
 /* 02 Arquitectura */
 .service__split { row-gap: 4rem; align-items: center; }
@@ -311,7 +312,7 @@
 /* 04: «Automatización» cabe en su columna sin salirse del margen */
 @media (min-width: 900px) { .service--auto .service__title { font-size: calc(var(--fs-h2) * 0.93); } }
 /* 05: el botón mide lo mismo que en los demás servicios */
-.infra__items > .btn-row { display: flex; margin-top: 0; padding-top: 2.5rem; border-top: 1px solid var(--line); } /* línea después de «Infraestructura tecnológica»; botón a 40 px, como en los demás servicios */
+.infra__items > .btn-row { display: flex; margin-top: 0; padding-top: var(--btn-top); border-top: 1px solid var(--line); } /* línea después de «Infraestructura tecnológica»; botón a la misma distancia que en los demás servicios */
 /* Proceso: número, título y texto alineados en los cinco pasos */
 @media (min-width: 1024px) {
   .process__steps { grid-template-rows: repeat(3, auto); row-gap: 0; }

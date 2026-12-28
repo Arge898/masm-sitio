@@ -77,13 +77,14 @@
 .field--check .field__error { grid-column: 2; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
-.form__foot { display: grid; gap: 1.5rem; justify-items: start; margin-top: 2.75rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+.form__foot { display: grid; gap: 1.5rem; justify-items: start; margin-top: 2.75rem; padding-top: var(--btn-top); border-top: 1px solid var(--line); }
 .form__foot .btn[disabled] { opacity: 0.6; cursor: progress; }
 .form__status { font-size: 0.95rem; max-width: 40rem; }
 .form__status:empty { display: none; }
 .form__status.is-error { color: #9a3b2c; }
 .form__status.is-info, .form__status.is-success { padding: 1.25rem 1.4rem; background: var(--warm); border-left: 2px solid var(--charcoal); }
-.form__status .btn-row { margin-top: 1rem; }
+.form__status .btn-row { margin-top: var(--btn-top); }
+.contact__intro:has(+ .btn-row) { margin-bottom: var(--btn-top); } /* versión sin formulario */
 .form__status a:not(.btn) { text-decoration: underline; text-underline-offset: 0.2em; }
 
 /* Información ------------------------------------------------------------- */

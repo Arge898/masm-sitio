@@ -7,3 +7,4 @@
 .page-hero--404 { min-height: 80vh; display: grid; align-content: center; }
 .page-hero--404 .container { display: grid; gap: 2.5rem; }
 .page-hero--404 .page-hero__title { max-width: 18ch; }
+.page-hero--404 .btn-row { margin-top: calc(var(--btn-top) - 2.5rem); } /* descuenta el gap de 2.5rem */
