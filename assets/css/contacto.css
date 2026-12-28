@@ -4,6 +4,8 @@
 
 /* «Hablemos de» / «tu próximo proyecto.»: el salto es fijo en PC y tablet; en celular el título fluye
    («Hablemos de tu / próximo proyecto.») para que «tu» nunca quede solo */
+/* Cubre toda la pantalla: la sección beige empieza al bajar. El contenido queda centrado en el espacio libre */
+.page-hero--contact { display: grid; align-content: center; min-height: calc(100vh - var(--wip-h, 0px) + 1px); min-height: calc(100svh - var(--wip-h, 0px) + 1px); }
 .page-hero--contact .page-hero__title { max-width: none; }
 /* PC: «Cada espacio tiene necesidades diferentes.» necesita unos píxeles más que la columna en 1536 px */
 @media (min-width: 1536px) { .page-hero--contact .page-hero__aside .lead { margin-right: -0.5rem; } }

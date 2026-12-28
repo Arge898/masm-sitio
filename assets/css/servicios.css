@@ -16,7 +16,7 @@
 /* --hero-esp: mismo espacio arriba (del menú a «Servicios») y abajo (del final del índice o la foto al final del hero) */
 .page-hero--services { --hero-esp: clamp(3.5rem, 9vw, 9rem); padding-block: calc(var(--header-h) + var(--hero-esp)) var(--hero-esp); }
 /* Celular y tablet vertical: título, párrafo, foto de orilla a orilla e índice */
-.page-hero__band { margin: 2.5rem calc(-1 * var(--pad)) 1.5rem; aspect-ratio: 4 / 3; overflow: hidden; }
+.page-hero__band { margin: 2.5rem calc(-1 * var(--pad)); aspect-ratio: 4 / 3; overflow: hidden; } /* mismo espacio arriba y abajo de la foto */
 .page-hero__band .media { height: 100%; }
 /* Tablet horizontal y PC: título a todo lo ancho; debajo, la foto (4:3) a la izquierda y el párrafo con el índice a la derecha.
    El índice empieza cerca del párrafo y termina a la misma altura que la foto; entre el título y la foto va el mismo espacio que arriba y abajo */
