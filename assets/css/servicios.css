@@ -3,7 +3,6 @@
    ========================================================================== */
 
 /* Encabezado e índice ----------------------------------------------------- */
-.service-index { margin-top: clamp(3rem, 6vw, 5.5rem); }
 .service-index ol { display: grid; border-top: 1px solid var(--line); }
 .service-index a {
   display: grid; grid-template-columns: 2.75rem 1fr auto; align-items: center; gap: 0.5rem;
@@ -13,25 +12,30 @@
 .service-index a span { font-size: var(--fs-micro); letter-spacing: 0.18em; color: var(--stone); }
 .service-index a .icon-arrow { transform: rotate(90deg); width: 1.1rem; color: var(--stone); opacity: 1; transition: transform 0.6s var(--ease), opacity 0.3s ease; }
 .service-index a:hover .icon-arrow { opacity: 1; transform: rotate(90deg) translateX(4px); }
-@media (min-width: 1024px) {
-  .service-index ol { grid-template-columns: repeat(5, minmax(0, 1fr)); border-bottom: 1px solid var(--line); }
-  .service-index li + li a { border-left: 1px solid var(--line); padding-left: 1.25rem; }
-  .service-index a { grid-template-columns: 1fr auto; grid-template-rows: auto auto; row-gap: 1.75rem; border-bottom: 0; padding: 1.4rem 1.25rem 1.4rem 0; min-height: 9rem; align-items: start; }
-  .service-index a span { grid-column: 1 / -1; }
-  .service-index a .icon-arrow { align-self: end; }
-}
-/* Titular en dos líneas fijas (solo en pantallas anchas); el párrafo se alinea con la última línea, a la derecha */
 .page-hero__title--lines br { display: none; }
-@media (min-width: 900px) {
-  .page-hero__title--lines { max-width: none; font-size: min(4.4vw, 4.15rem); } /* tope 66 px: «para cada etapa del proyecto.» cabe en una línea */
-  .page-hero--services .page-hero__aside { padding-bottom: 0.4em; }
-  .page-hero__title--lines br { display: inline; }
-}
-.page-hero__band { margin-top: clamp(3rem, 6vw, 5rem); aspect-ratio: 4 / 3; overflow: hidden; }
+/* --hero-esp: mismo espacio arriba (del menú a «Servicios») y abajo (del final del índice o la foto al final del hero) */
+.page-hero--services { --hero-esp: clamp(3.5rem, 9vw, 9rem); padding-block: calc(var(--header-h) + var(--hero-esp)) var(--hero-esp); }
+/* Celular y tablet vertical: título, párrafo, foto de orilla a orilla e índice */
+.page-hero__band { margin: 2.5rem calc(-1 * var(--pad)) 1.5rem; aspect-ratio: 4 / 3; overflow: hidden; }
 .page-hero__band .media { height: 100%; }
-@media (min-width: 900px) { .page-hero__band { aspect-ratio: 21 / 8; } }
-/* La foto cierra el hero: sin franja vacía entre la foto y la sección siguiente */
-.page-hero--services { padding-bottom: 0; }
+/* Tablet horizontal y PC: título a todo lo ancho; debajo, la foto (4:3) a la izquierda y el párrafo con el índice a la derecha.
+   El índice empieza cerca del párrafo y termina a la misma altura que la foto; entre el título y la foto va el mismo espacio que arriba y abajo */
+@media (min-width: 900px) {
+  .page-hero--services { --hero-esp: clamp(2.5rem, 4vw, 4rem); }
+  .page-hero--services > .container { grid-template-rows: auto auto 1fr; }
+  .page-hero--services .page-hero__text { grid-column: 1 / -1; grid-row: 1; gap: 1.5rem; }
+  .page-hero--services .page-hero__title { max-width: none; font-size: min(4.4vw, 4.15rem); } /* tope 66 px: «para cada etapa del proyecto.» cabe en una línea */
+  .page-hero__title--lines br { display: inline; }
+  .page-hero--services .page-hero__aside { grid-column: 8 / -1; grid-row: 2; align-content: start; margin-top: var(--hero-esp); }
+  .page-hero--services .page-hero__aside .lead { margin-top: -0.35em; font-size: clamp(1rem, 1.3vw, 1.3rem); max-width: 36rem; text-wrap: pretty; }
+  .page-hero--services .page-hero__aside .lead br.lb { display: none; }
+  .service-index { grid-column: 8 / -1; grid-row: 3; display: grid; padding-top: clamp(1.5rem, 2.8vw, 2.5rem); }
+  .service-index li { display: grid; } /* los renglones se reparten el alto que queda junto a la foto */
+  .page-hero__band { position: relative; grid-column: 1 / span 7; grid-row: 2 / -1; margin: var(--hero-esp) 0 0; aspect-ratio: auto; }
+  .page-hero__band::before { content: ''; display: block; padding-top: 75%; } /* 4:3 como mínimo; crece si el índice es más alto */
+  .page-hero__band .media { position: absolute; inset: 0; }
+}
+@media (min-width: 1200px) { .page-hero--services .page-hero__aside .lead { font-size: var(--fs-lead); } }
 
 /* Común a cada servicio --------------------------------------------------- */
 .service__title { font-size: var(--fs-h2); font-weight: var(--w-light); line-height: 1.1; letter-spacing: -0.03em; margin-top: 1.5rem; max-width: 13ch; }
@@ -331,7 +335,7 @@
 }
 /* Celular: página más corta */
 @media (max-width: 767.98px) {
-  .page-hero__band, .service__wide { aspect-ratio: 3 / 2; }
+  .service__wide { aspect-ratio: 3 / 2; }
   .service__wide { margin-block: 2.25rem; }
   .stack__main .media { aspect-ratio: 1; }
   .infra { margin-top: 2.25rem; }
