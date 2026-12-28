@@ -125,3 +125,11 @@
   .filters.hay-despues { --fd: 3.5rem; }
   .filters__btn sup { font-size: 0.75rem; }
 }
+
+/* Ajustes de tablet (2026-12-28) */
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  .filters__btn, .filters__btn sup, .filters__status { font-size: 0.8125rem; }
+  /* Los cinco filtros no caben en un renglón: tres arriba y dos abajo */
+  .filters::before { content: ''; order: 1; flex: 0 0 100%; height: 0; margin-top: -0.25rem; }
+  .filters__btn:nth-of-type(n + 4) { order: 2; }
+}

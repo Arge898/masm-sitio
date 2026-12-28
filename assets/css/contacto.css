@@ -111,3 +111,6 @@
 /* Casilla: se puede tocar un área de 44 px */
 .field--check input { position: relative; }
 .field--check input::before { content: ''; position: absolute; inset: -12px; }
+
+/* Ajustes de tablet (2026-12-28): letra pequeña de 13 px como mínimo */
+@media (min-width: 768px) and (max-width: 1199.98px) { .field__hint, .drop__hint, .drop__list button { font-size: 0.8125rem; } }

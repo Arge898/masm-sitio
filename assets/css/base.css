@@ -859,8 +859,6 @@ html:has(.wip-bar) { scroll-padding-top: calc(var(--header-h) + 30px + 1rem); }
   .brand::after { content: ''; position: absolute; inset: -10px 0; }
   .crumbs a { position: relative; }
   .crumbs a::after { content: ''; position: absolute; inset: -13px 0; }
-  .site-footer__col a, .site-footer__bottom a { position: relative; }
-  .site-footer__col a::after, .site-footer__bottom a::after { content: ''; position: absolute; inset: -0.55rem 0; }
 }
 /* Tablet: estos párrafos fluyen solos; los saltos fijos dejaban renglones muy cortos a media lectura */
 @media (min-width: 768px) and (max-width: 1199.98px) {
@@ -877,4 +875,20 @@ html:has(.wip-bar) { scroll-padding-top: calc(var(--header-h) + 30px + 1rem); }
   .wa-chat__close-icon { width: 1.4rem; height: 1.4rem; }
   .wa-chat.is-quiet:not(.is-open) .wa-chat__toggle { transform: none; }
   .wa-chat__panel { max-height: calc(100vh - 12.5rem); max-height: calc(100dvh - 12.5rem); }
+}
+
+/* Ajustes de tablet (2026-12-28) */
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  /* Letra pequeña de 13 px como mínimo */
+  :root { --fs-micro: 0.8125rem; }
+  .btn, .btn--sm, .link-arrow, .main-nav__link, .menu-toggle, .demo-tag, .wip-bar, .site-footer__bottom { font-size: 0.8125rem; }
+  /* Pie: cada enlace responde al dedo en unos 40 px de alto, sin encimarse con el de junto */
+  .site-footer__col a { display: block; padding-block: 0.6rem; }
+  .site-footer__bottom a { display: inline-flex; align-items: center; min-height: 44px; }
+  .site-footer__bottom { align-items: center; padding-block: 0.6rem; }
+  .cta-band .btn-row { column-gap: 1.25rem; } /* el teléfono sigue junto al botón */
+  .cta-band .btn-row .btn, .cta-band .btn-row .link-arrow { letter-spacing: 0.14em; }
+  .site-footer .site-footer__col ul { gap: 0; }
+  .site-footer .site-footer__h { margin-bottom: 0.4rem; }
+  .site-footer__col address, .site-footer__col li.muted { padding-block: 0.6rem; }
 }

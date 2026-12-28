@@ -341,3 +341,6 @@
   .process__steps { gap: 1.75rem; }
   .process__step { gap: 0.4rem; }
 }
+
+/* Ajustes de tablet (2026-12-28): letra pequeña de 13 px como mínimo */
+@media (min-width: 768px) and (max-width: 1199.98px) { .scene__btn, .scene__note { font-size: 0.8125rem; } }
