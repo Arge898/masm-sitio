@@ -209,6 +209,7 @@ main:focus { outline: none; }
 .btn--light { --btn-bg: var(--ivory); --btn-fg: var(--charcoal); --btn-border: var(--ivory); --btn-fill: var(--charcoal); --btn-fill-fg: var(--ivory); }
 .btn--outline { --btn-fill: var(--charcoal); --btn-fill-fg: var(--ivory); }
 .section--dark .btn--outline { --btn-fill: var(--ivory); --btn-fill-fg: var(--charcoal); }
+.section--warm .btn--dark { --btn-fill: var(--warm); } /* fondo beige: al pasar el cursor, el botón toma el color del fondo */
 .btn--sm { min-height: 2.75rem; padding: 0 1.2rem; font-size: 0.75rem; }
 .btn.is-disabled { opacity: 0.45; cursor: not-allowed; }
 .btn.is-disabled::before { display: none; }
