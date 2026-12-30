@@ -223,11 +223,13 @@
 .catalog__download { position: absolute; top: 50%; right: 2.75rem; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-width: 2.75rem; min-height: 2.75rem; transform: translateY(-50%); font-size: var(--fs-small); color: var(--ink-soft); text-decoration: none; transition: color 0.3s ease; }
 .catalog__download svg { flex: none; width: 1rem; height: 1rem; }
 .catalog__download span { display: none; }
+.catalog-group__list > li:has(.catalog__download) .catalog__brand { padding-right: 2.5rem; text-wrap: balance; } /* los nombres largos bajan de renglón antes de «Descargar» */
 .catalog__download:hover, .catalog__download:focus-visible { color: var(--ink); }
 .catalog__download:hover span { text-decoration: underline; text-underline-offset: 0.25em; }
 @media (min-width: 600px) {
   .catalog__download { right: 13rem; }
   .catalog__download span { display: inline; }
+  .catalog-group__list > li:has(.catalog__download) .catalog__brand { padding-right: 6.5rem; }
   .catalog__link { grid-template-columns: minmax(0, 1fr) 7.75rem auto; gap: 1.5rem; } /* el tipo de enlace empieza siempre en el mismo eje */
   .catalog__kind { grid-row: auto; }
   .catalog__link .icon-arrow { grid-column: 3; grid-row: auto; }
