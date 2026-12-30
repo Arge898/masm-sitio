@@ -200,7 +200,7 @@
 .catalogs__head { display: grid; gap: 1.5rem; align-content: start; justify-items: start; margin-bottom: 3rem; }
 .catalogs__head p { color: var(--ink-soft); max-width: 26rem; }
 @media (min-width: 1460px) { .catalogs__head p { max-width: 26.25rem; } } /* el último renglón necesita 1 px más */
-/* Catálogo editorial: una línea abre cada categoría y otra cierra la última; las marcas van sin líneas entre sí,
+/* Catálogo editorial: una línea abre cada categoría y otra cierra la última; las marcas llevan su propia línea,
    alineadas con el nombre de su categoría */
 .catalogs { --cover: 4.5rem; --cover-gap: 1.25rem; }
 .catalogs__list { display: grid; border-bottom: 1px solid var(--line); }
@@ -212,9 +212,9 @@
 .catalog-group:hover .catalog__cover img { filter: none; transform: scale(1.05); }
 .catalog__line { margin-top: 0.35rem; font-size: var(--fs-micro); font-weight: var(--w-medium); letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-soft); }
 .catalog-group__list { padding-left: calc(var(--cover) + var(--cover-gap)); container-type: inline-size; }
-/* Cada marca aparece una vez, con sus catálogos debajo; si la columna mide 30rem o más, van a su derecha */
-.catalog-brand { padding-block: 0.75rem; }
-.catalog__brand { font-size: clamp(1.15rem, 1.7vw, 1.45rem); font-weight: var(--w-light); letter-spacing: -0.01em; line-height: 1.25; }
+/* Una línea separa cada marca de la siguiente; sus catálogos van debajo o, si la columna mide 36rem o más, a su derecha */
+.catalog-brand { padding-block: 1rem 0.6rem; border-top: 1px solid var(--line); }
+.catalog__brand { font-size: clamp(1.3rem, 1.8vw, 1.55rem); font-weight: var(--w-light); letter-spacing: -0.01em; line-height: 1.25; }
 .catalog-brand__list > li { position: relative; }
 .catalog__link { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2.75rem; padding-block: 0.4rem; color: var(--ink-soft); text-decoration: none; transition: padding 0.5s var(--ease), color 0.3s ease; }
 .catalog__name { line-height: 1.35; }
@@ -225,17 +225,18 @@
 .catalog__download { position: absolute; top: 50%; right: 2.25rem; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-width: 2.75rem; min-height: 2.75rem; transform: translateY(-50%); font-size: var(--fs-small); color: var(--ink-soft); text-decoration: none; transition: color 0.3s ease; }
 .catalog__download svg { flex: none; width: 1rem; height: 1rem; }
 .catalog__download span { display: none; }
-.catalog-brand__list > li:has(.catalog__download) .catalog__name { padding-right: 2.75rem; text-wrap: balance; } /* los nombres largos bajan de renglón antes de «Descargar» */
+.catalog-brand__list > li:has(.catalog__download) .catalog__name { padding-right: 2rem; text-wrap: balance; } /* los nombres largos bajan de renglón antes de «Descargar» */
 .catalog__download:hover, .catalog__download:focus-visible { color: var(--ink); }
 .catalog__download:hover span { text-decoration: underline; text-underline-offset: 0.25em; }
 @container (min-width: 22rem) {
   .catalog__download span { display: inline; }
-  .catalog-brand__list > li:has(.catalog__download) .catalog__name { padding-right: 6.5rem; }
+  .catalog-brand__list > li:has(.catalog__download) .catalog__name { padding-right: 5.9rem; }
 }
-@container (min-width: 30rem) {
-  .catalog-brand { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: 1.5rem; padding-block: 0.35rem; }
-  .catalog__brand { padding-top: 0.5rem; }
+@container (min-width: 36rem) {
+  .catalog-brand { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 9fr); column-gap: 1.5rem; align-items: baseline; padding-block: 0.6rem; }
 }
+/* Con ratón, los catálogos de una misma marca van más juntos; en pantallas táctiles conservan 44 px */
+@media (hover: hover) and (pointer: fine) and (min-width: 1200px) { .catalog__link, .catalog__download { min-height: 2.25rem; } }
 @media (min-width: 900px) {
   .catalogs__head { grid-column: 1 / span 4; position: sticky; top: calc(var(--header-h) + 2rem); align-self: start; margin-bottom: 0; }
   .catalogs__list { grid-column: 6 / -1; }
